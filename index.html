@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catatan Keuangan</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14532d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--hijau:#14532d;--hijau2:#166534;--hijau3:#22c55e;--muda:#dcfce7;--bg:#f2f7f2;--card:#fff;--teks:#1a2b1e;--redup:#5b6f60;--garis:#dce8dc;--kuning:#b45309;--kuningbg:#fef3c7;--merah:#b91c1c;--merahbg:#fee2e2}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--teks);-webkit-text-size-adjust:100%}
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:92px}
+header{background:linear-gradient(135deg,var(--hijau),var(--hijau2));color:#fff;padding:18px 18px 16px;border-radius:0 0 22px 22px}
+.badge{display:inline-block;background:#facc15;color:#422006;font-weight:800;font-size:11px;letter-spacing:.08em;padding:4px 10px;border-radius:999px}
+header h1{font-size:24px;margin:8px 0 2px}
+header p{font-size:13px;opacity:.88;line-height:1.45}
+.bulanbar{display:flex;align-items:center;gap:8px;margin-top:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:7px}
+.bulanbar button{font-family:inherit;cursor:pointer;border:none;border-radius:10px;font-weight:800}
+.bulanbar .panah{width:42px;height:40px;background:#fff;color:var(--hijau);font-size:20px;flex:0 0 42px}
+.bulanbar .panah:disabled{opacity:.35;cursor:not-allowed}
+.bulanbar .namabulan{flex:1;text-align:center;font-size:15px;font-weight:800;min-width:0;white-space:nowrap}
+.bulanbar .baru{background:#facc15;color:#422006;padding:0 12px;height:40px;font-size:13px;white-space:nowrap}
+main{padding:16px 14px 8px}
+section.layar{display:none}
+section.layar.aktif{display:block}
+.kartu{background:var(--card);border:1px solid var(--garis);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(20,83,45,.05)}
+.label{font-size:12px;color:var(--redup);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.besar{font-size:32px;font-weight:800;color:var(--hijau);line-height:1.15;margin:4px 0;word-break:break-word}
+.sedang{font-size:20px;font-weight:800;color:var(--hijau)}
+.kecil{font-size:13px;color:var(--redup);line-height:1.5}
+.baris{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.baris+.baris{margin-top:8px}
+.baris>*{min-width:0}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dua .kartu{margin-bottom:0}
+.judul{font-size:17px;font-weight:800;margin:18px 2px 10px}
+.judul:first-child{margin-top:2px}
+.catatan{background:#f0fdf4;border:1px dashed #86c79b;border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.55;color:#24563a;margin-bottom:14px}
+.cincinwrap{display:flex;align-items:center;gap:14px}
+.cincin{position:relative;width:132px;height:132px;flex:0 0 132px}
+.cincin svg{transform:rotate(-90deg)}
+.cincin .tengah{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px}
+.cincin .tengah b{font-size:13.5px;color:var(--hijau);line-height:1.2;white-space:nowrap}
+.cincin .tengah span{font-size:10.5px;color:var(--redup);line-height:1.3;margin-top:2px}
+.legenda{flex:1;min-width:0}
+.legenda div{display:flex;align-items:center;gap:7px;font-size:12.5px;padding:3px 0}
+.legenda .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.titik{width:10px;height:10px;border-radius:3px;flex:0 0 10px}
+.legenda b{margin-left:auto;font-size:12.5px;white-space:nowrap}
+.kelompok{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--garis);border-radius:18px;padding:15px 16px;margin-bottom:11px;cursor:pointer;font:inherit;color:inherit;box-shadow:0 2px 8px rgba(20,83,45,.05)}
+.kelompok:active{transform:scale(.99)}
+.nama-k{font-size:16px;font-weight:800}
+.persen{font-size:12px;color:var(--redup);font-weight:700}
+.sisa-k{font-size:19px;font-weight:800;color:var(--hijau);white-space:nowrap}
+.bar{display:block;height:10px;background:#e7f0e7;border-radius:999px;overflow:hidden;margin:10px 0 8px}
+.bar i{display:block;height:100%;border-radius:999px;background:var(--hijau3)}
+.bar i.hampir{background:#f59e0b}
+.bar i.jebol{background:#ef4444}
+.status{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--muda);color:var(--hijau2);white-space:nowrap}
+.status.hampir{background:var(--kuningbg);color:var(--kuning)}
+.status.jebol{background:var(--merahbg);color:var(--merah)}
+.trx{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--garis);width:100%;background:none;border-top:none;border-left:none;border-right:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.trx:last-child{border-bottom:none}
+.trx .nm{font-size:15px;font-weight:650;line-height:1.35;word-break:break-word}
+.trx .kt{font-size:12px;color:var(--redup);margin-top:2px}
+.trx .amt{font-size:15px;font-weight:800;white-space:nowrap}
+.trx .amt.masuk{color:var(--hijau2)}
+.chip-kat{display:inline-block;font-size:11px;font-weight:700;background:#eef6ee;color:var(--hijau2);border-radius:999px;padding:2px 8px}
+.chip-kat.masuk{background:var(--muda)}
+.chip-kat.luar{background:var(--kuningbg);color:var(--kuning)}
+.tombol{display:block;width:100%;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;text-align:center}
+.tombol.utama{background:var(--hijau2);color:#fff}
+.tombol.utama:disabled{background:#a7bfae;cursor:not-allowed}
+.tombol.kedua{background:#eef6ee;color:var(--hijau);border:1.5px solid #b9d8bf}
+.tombol.bahaya{background:#fff;color:var(--merah);border:1.5px solid #fca5a5}
+.tombol.bahaya.kuat{background:var(--merah);color:#fff;border-color:var(--merah)}
+.tombol.kembali{width:auto;background:none;color:var(--hijau2);padding:6px 2px;font-size:15px;text-align:left}
+label.isian{display:block;font-size:13.5px;font-weight:750;margin:14px 0 6px}
+label.isian:first-of-type{margin-top:2px}
+input[type=text],input[type=number],input[type=month],input[type=search],select{width:100%;border:1.5px solid var(--garis);border-radius:13px;padding:13px 14px;font-size:16px;font-family:inherit;background:#fff;color:var(--teks)}
+input:focus,select:focus{outline:2px solid var(--hijau3);border-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip{border:1.5px solid var(--garis);background:#fff;border-radius:999px;padding:9px 13px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--teks)}
+.chip.pilih{background:var(--hijau2);border-color:var(--hijau2);color:#fff}
+.pratinjau{background:#f0fdf4;border:1.5px solid #b9d8bf;border-radius:16px;padding:14px;margin:16px 0}
+.pratinjau .baris{font-size:14px}
+.pratinjau .baris b{white-space:nowrap}
+.langkah{display:flex;gap:8px;margin-bottom:14px}
+.langkah div{flex:1;text-align:center;font-size:12px;font-weight:750;color:var(--redup);padding:9px 4px;border-radius:12px;background:#e9f2e9;line-height:1.35}
+.langkah div.on{background:var(--hijau2);color:#fff}
+.konfirmasi{background:var(--kuningbg);border:1.5px solid #fcd34d;border-radius:16px;padding:15px;margin:16px 0;display:none}
+.konfirmasi.tampil{display:block}
+.konfirmasi h3{font-size:16px;margin-bottom:6px}
+.konfirmasi p{font-size:14px;line-height:1.55}
+.duatombol{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:13px}
+.tabjenis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.tabjenis button{font-family:inherit;font-size:15px;font-weight:800;padding:13px;border-radius:14px;border:1.5px solid var(--garis);background:#fff;color:var(--redup);cursor:pointer}
+.tabjenis button.on{background:var(--hijau2);border-color:var(--hijau2);color:#fff}
+.filter{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;-webkit-overflow-scrolling:touch}
+.filter .chip{white-space:nowrap;flex:0 0 auto}
+.cariwrap{margin-bottom:12px}
+.atur{padding:13px 0;border-bottom:1px solid var(--garis)}
+.atur:last-child{border-bottom:none}
+.atur .atas{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.atur input[type=range]{width:100%;accent-color:var(--hijau2);height:34px}
+.atur .angka{display:flex;align-items:center;gap:3px;font-weight:800}
+.atur .angka input{width:58px;padding:7px 6px;text-align:center;font-size:15px;border-radius:10px}
+.peringatan{display:none;background:var(--merahbg);border:1.5px solid #fca5a5;color:#7f1d1d;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5;margin:14px 0;font-weight:650}
+.peringatan.tampil{display:block}
+.oktotal{display:none;background:var(--muda);border:1.5px solid #86c79b;color:var(--hijau);border-radius:14px;padding:12px 14px;font-size:14px;margin:14px 0;font-weight:750}
+.oktotal.tampil{display:block}
+.grafik-baris{margin-bottom:16px}
+.grafik-baris .nm{font-size:13.5px;font-weight:750;margin-bottom:5px}
+.track{display:flex;align-items:center;gap:8px;margin:3px 0}
+.track .jalur{flex:1;height:13px;background:#eef3ee;border-radius:6px;overflow:hidden;min-width:0}
+.track .jalur i{display:block;height:100%;border-radius:6px}
+.track .nilai{font-size:11.5px;color:var(--redup);width:96px;text-align:right;white-space:nowrap}
+.kunci{display:flex;gap:14px;font-size:12.5px;color:var(--redup);margin-bottom:14px;flex-wrap:wrap}
+.kunci span{display:flex;align-items:center;gap:6px}
+.datagrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.datagrid .tombol{font-size:14px;padding:13px 8px}
+.tumpuk>*+*{margin-top:10px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;border-top:1px solid var(--garis);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:10}
+nav button{background:none;border:none;font-family:inherit;font-size:11.5px;font-weight:750;color:var(--redup);cursor:pointer;padding:6px 2px;border-radius:12px;line-height:1.3}
+nav button .ikon{display:block;font-size:20px;line-height:1.25}
+nav button.on{color:var(--hijau2);background:#eef6ee}
+nav button.tambah .ikon{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--hijau2);color:#fff;font-size:26px;margin-top:-16px;box-shadow:0 4px 12px rgba(22,101,52,.4)}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);background:var(--hijau);color:#fff;font-size:14px;font-weight:700;padding:13px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:.3s;z-index:40;max-width:92vw;text-align:center;line-height:1.45}
+.toast.tampil{opacity:1;transform:translateX(-50%) translateY(0)}
+.kosong{text-align:center;color:var(--redup);font-size:14px;padding:22px 10px;line-height:1.6}
+.reimburse{border-style:dashed}
+.overlay{position:fixed;inset:0;background:rgba(10,30,16,.55);display:none;align-items:flex-end;justify-content:center;z-index:30}
+.overlay.tampil{display:flex}
+.lembar{background:#fff;width:100%;max-width:430px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.lembar h3{font-size:18px;margin-bottom:4px}
+.lembar p{font-size:14px;line-height:1.55;color:var(--redup)}
+input[type=file].sembunyi{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <span class="badge">TERSIMPAN DI HP INI • BISA OFFLINE</span>
+  <span class="badge" id="badgeVersi" style="background:#fff;color:#14532d;margin-left:6px">v1.0.0</span>
+  <button id="tombolCekUpdate" style="margin-left:6px;border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;font-weight:800;font-size:11px;padding:4px 10px;border-radius:999px;cursor:pointer;font-family:inherit">Cek Update</button>
+  <h1>💰 Catatan Keuangan</h1>
+  <p>Catat pengeluaran per kelompok jatah gaji. Data tersimpan di perangkat ini saja, tidak dikirim ke mana-mana.</p>
+  <div class="bulanbar">
+    <button class="panah" id="bulanSebelum" aria-label="Bulan sebelumnya">‹</button>
+    <div class="namabulan" id="namaBulanAktif">—</div>
+    <button class="panah" id="bulanSesudah" aria-label="Bulan berikutnya">›</button>
+    <button class="baru" id="tombolBulanBaru">+ Bulan baru</button>
+  </div>
+</header>
+
+<main>
+<section class="layar" id="layar-mulai">
+  <div class="judul" style="margin-top:2px">Mulai catat keuangan</div>
+  <div class="catatan">Sistem ini mulai kosong. Isi bulan pertama, gaji, saldo awal kalau ada, dan saldo minimal yang jangan disentuh. Persentase kelompok memakai usulan 40/15/15/10/10/10, <b>belum dikunci</b>, bisa diubah nanti di Atur %.</div>
+  <div class="kartu">
+    <label class="isian" for="mulaiBulan">Bulan mulai</label>
+    <input type="month" id="mulaiBulan">
+    <label class="isian" for="mulaiGaji">Gaji bulan itu (Rp)</label>
+    <input type="number" id="mulaiGaji" inputmode="numeric" min="0" placeholder="Contoh: 3000000">
+    <label class="isian" for="mulaiSaldo">Saldo awal sebelum gaji ini (Rp, boleh 0)</label>
+    <input type="number" id="mulaiSaldo" inputmode="numeric" min="0" placeholder="0">
+    <label class="isian" for="mulaiMinimal">Saldo minimal yang jangan disentuh (Rp, boleh 0)</label>
+    <input type="number" id="mulaiMinimal" inputmode="numeric" min="0" placeholder="0">
+    <div class="kecil" style="margin:12px 0">Gaji yang diisi di sini langsung dicatat sebagai pemasukan bulan itu. Sisa jatah kelompok bisa terbawa ke bulan berikutnya — aturannya dipilih di Atur %.</div>
+    <button class="tombol utama" id="tombolMulai">Mulai pakai</button>
+  </div>
+</section>
+
+<!-- ============ 1. BERANDA ============ -->
+<section class="layar aktif" id="layar-beranda">
+  <div class="kartu">
+    <div class="label">Bisa dipakai sekarang</div>
+    <div class="besar" id="bisaDipakai">Rp0</div>
+    <div class="kecil">Saldo <b id="saldo">Rp0</b> dikurangi saldo minimal <b id="minimalTampil">Rp0</b> yang jangan disentuh.</div>
+    <div class="kecil" id="catatanGajiBulan" style="margin-top:6px"></div>
+  </div>
+
+  <div class="kartu">
+    <div class="label" style="margin-bottom:12px" id="labelJatahGaji">Jatah gaji — Rp0</div>
+    <div class="cincinwrap">
+      <div class="cincin">
+        <svg width="132" height="132" viewBox="0 0 132 132" id="cincinSvg"></svg>
+        <div class="tengah"><b id="sisaJatahTotal">Rp0</b><span>sisa jatah dari semua kelompok</span></div>
+      </div>
+      <div class="legenda" id="legenda"></div>
+    </div>
+    <div class="kecil" style="margin-top:12px">Terpakai <b id="totalTerpakai">Rp0</b> dari jatah <b id="jatahTotalTampil">Rp0</b>. Persentase kelompok masih usulan, belum dikunci — bisa diubah di Atur %.</div>
+  </div>
+
+  <div class="judul">Kelompok pengeluaran</div>
+  <div class="catatan">Ketuk satu kelompok buat lihat isinya. Bar hijau = sisa jatahnya. Status: <b>Aman</b> di bawah 70% terpakai, <b>Hampir habis</b> 70–100%, <b>Jebol</b> lewat jatah.</div>
+  <div id="daftarKelompok"></div>
+
+  <div class="kartu reimburse" id="kartuLuarKelompok">
+    <div class="label">Di luar kelompok</div>
+    <div id="isiLuarKelompok"></div>
+    <div class="kecil">Pengeluaran di luar kelompok (mis. reimburse) tidak mengurangi jatah kelompok mana pun. Ketuk transaksinya buat edit/hapus.</div>
+  </div>
+</section>
+
+<!-- ============ 2. RINCIAN KELOMPOK ============ -->
+<section class="layar" id="layar-rincian">
+  <button class="tombol kembali" id="balikBeranda">← Balik ke Beranda</button>
+  <div class="kartu" id="rincianKepala"></div>
+  <div class="judul">Isi transaksi</div>
+  <div class="catatan">Ketuk satu transaksi buat edit atau hapus.</div>
+  <div class="kartu" id="rincianIsi"></div>
+  <button class="tombol utama" id="tombolTambahDiKelompok">+ Tambah pengeluaran di kelompok ini</button>
+</section>
+
+<!-- ============ 3. TAMBAH ============ -->
+<section class="layar" id="layar-tambah">
+  <div class="judul" style="margin-top:2px" id="judulTambah">Tambah pengeluaran</div>
+  <div class="tabjenis">
+    <button id="tabPengeluaran" class="on">− Pengeluaran</button>
+    <button id="tabPemasukan">+ Pemasukan</button>
+  </div>
+
+  <div id="formPengeluaran">
+    <div class="langkah">
+      <div id="langkah1" class="on">1. Isi pengeluaran</div>
+      <div id="langkah2">2. Kategori diajukan, kamu cek dulu</div>
+      <div id="langkah3">3. Ok → baru masuk</div>
+    </div>
+    <div class="kartu">
+      <label class="isian" for="inNama">Buat apa?</label>
+      <input type="text" id="inNama" placeholder="Contoh: Beli bensin" autocomplete="off">
+      <label class="isian" for="inNominal">Berapa? (Rp)</label>
+      <input type="number" id="inNominal" placeholder="Contoh: 50000" inputmode="numeric" min="0">
+      <label class="isian">Usulan kategori kelompok</label>
+      <div class="kecil" id="saranKategori">Ketik namanya, nanti kategorinya kuusulkan. Bisa kamu ganti sendiri sebelum disimpan.</div>
+      <div class="chips" id="chipsKategori" style="margin-top:10px"></div>
+      <div class="pratinjau" id="pratinjau"></div>
+      <button class="tombol utama" id="tombolCekKategori">Cek kategori dulu →</button>
+      <div class="konfirmasi" id="kotakKonfirmasi">
+        <h3>✋ Sebentar, cek dulu bro</h3>
+        <p id="teksKonfirmasi"></p>
+        <div class="duatombol">
+          <button class="tombol kedua" id="tombolGantiKategori">Ganti kategori</button>
+          <button class="tombol utama" id="tombolSimpan">Ok, simpan</button>
+        </div>
+      </div>
+    </div>
+    <div class="catatan">Pengeluaran baru masuk sesudah kamu ketuk <b>Ok, simpan</b>. Sesudah tersimpan, angka di Beranda, Riwayat, dan Rekap langsung ikut berubah dan tetap ada sesudah halaman ditutup/dibuka lagi.</div>
+  </div>
+
+  <div id="formPemasukan" style="display:none">
+    <div class="kartu">
+      <label class="isian" for="inMasukNama">Pemasukan dari apa?</label>
+      <input type="text" id="inMasukNama" placeholder="Contoh: Gaji Januari" autocomplete="off">
+      <label class="isian" for="inMasukNominal">Berapa? (Rp)</label>
+      <input type="number" id="inMasukNominal" placeholder="Contoh: 3000000" inputmode="numeric" min="0">
+      <label class="isian">Jenis pemasukan</label>
+      <div class="chips" id="chipsJenisMasuk"></div>
+      <div class="pratinjau" id="pratinjauMasuk"></div>
+      <button class="tombol utama" id="tombolCekMasuk">Cek dulu →</button>
+      <div class="konfirmasi" id="kotakKonfirmasiMasuk">
+        <h3>✋ Sebentar, cek dulu bro</h3>
+        <p id="teksKonfirmasiMasuk"></p>
+        <div class="duatombol">
+          <button class="tombol kedua" id="tombolBatalMasuk">Ubah lagi</button>
+          <button class="tombol utama" id="tombolSimpanMasuk">Ok, simpan</button>
+        </div>
+      </div>
+    </div>
+    <div class="catatan">Pemasukan menambah saldo, tapi tidak mengubah jatah kelompok. Kalau jenisnya <b>Gaji</b>, angka gaji bulan ini ikut disesuaikan dengan nominal yang kamu simpan.</div>
+  </div>
+</section>
+
+<!-- ============ 4. RIWAYAT ============ -->
+<section class="layar" id="layar-riwayat">
+  <div class="judul" style="margin-top:2px" id="judulRiwayat">Riwayat transaksi</div>
+  <div class="cariwrap">
+    <input type="search" id="cariRiwayat" placeholder="🔎 Cari nama transaksi…" autocomplete="off" aria-label="Cari nama transaksi">
+  </div>
+  <div class="filter" id="filterRiwayat"></div>
+  <div class="kartu">
+    <div id="ringkasanRiwayat"></div>
+    <div id="daftarRiwayat" style="margin-top:6px"></div>
+  </div>
+  <div class="catatan">Ketuk satu transaksi buat edit atau hapus. Tanda <b>+</b> hijau = pemasukan, tanpa tanda = pengeluaran.</div>
+</section>
+
+<!-- ============ 5. PENGATURAN PERSENTASE + DATA ============ -->
+<section class="layar" id="layar-atur">
+  <div class="judul" style="margin-top:2px">Atur persentase gaji</div>
+  <div class="catatan" id="catatanAtur">Gaji bulan ini dibagi ke 6 kelompok. Geser slider atau ketik angkanya — jatahnya langsung ikut berubah. Label persentase ini masih <b>usulan, belum dikunci</b>.</div>
+  <div class="kartu">
+    <label class="isian" for="inGajiAtur">Gaji bulan ini (Rp)</label>
+    <input type="number" id="inGajiAtur" inputmode="numeric" min="0">
+    <div class="kecil" style="margin-top:6px">Kalau pemasukan gaji bulan ini sudah tercatat, nominalnya ikut disesuaikan. Saldo ikut berubah sebesar selisihnya.</div>
+    <label class="isian" for="inMinimalAtur">Saldo minimal yang jangan disentuh (Rp)</label>
+    <input type="number" id="inMinimalAtur" inputmode="numeric" min="0">
+    <div id="daftarAtur" style="margin-top:8px"></div>
+    <div class="peringatan" id="peringatanTotal"></div>
+    <div class="oktotal" id="okTotal">✅ Total pas 100%.</div>
+    <button class="tombol utama" id="tombolPakaiPersen">Pakai persentase ini</button>
+    <button class="tombol kedua" id="tombolResetPersen" style="margin-top:10px">Balik ke usulan awal (40/15/15/10/10/10)</button>
+  </div>
+
+  <div class="judul">Sisa jatah terbawa</div>
+  <div class="kartu">
+    <label class="isian" for="pilihTerbawa">Kalau masuk bulan baru, sisa jatah kelompok diapakan?</label>
+    <select id="pilihTerbawa">
+      <option value="semua">Semua kelompok terbawa</option>
+      <option value="tabungan">Khusus Tabungan saja yang terbawa</option>
+      <option value="tidak">Tidak terbawa, jatah mulai baru</option>
+    </select>
+    <div class="kecil" style="margin-top:8px">Terbawa artinya sisa jatah bulan lalu menambah jatah kelompok yang sama di bulan baru. Kalau bulan lalu jebol, jatah bulan baru berkurang sebesar jebolnya. Saldo uang tetap terbawa seperti semula, ini hanya soal jatah, bukan uang dobel.</div>
+  </div>
+
+  <div class="judul">Bulan &amp; data</div>
+  <div class="kartu tumpuk">
+    <button class="tombol kedua" id="tombolBulanBaru2">+ Mulai bulan baru (bulan berikutnya)</button>
+    <div>
+      <label class="isian" for="inBulanTambah">Atau tambah bulan tertentu</label>
+      <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:10px">
+        <input type="month" id="inBulanTambah">
+        <button class="tombol kedua" id="tombolTambahBulanTertentu">Tambah bulan</button>
+      </div>
+      <div class="kecil" style="margin-top:6px">Bulan baru menyalin gaji &amp; persentase bulan yang sedang dibuka, transaksinya mulai kosong. Saldo uang bulan sebelumnya tetap terbawa, sisa jatah mengikuti pilihan Sisa jatah terbawa di atas.</div>
+    </div>
+  </div>
+
+  <div class="judul">Cadangan &amp; ekspor</div>
+  <div class="kartu">
+    <div class="datagrid">
+      <button class="tombol utama" id="tombolEksporJson">⬇ Ekspor JSON</button>
+      <button class="tombol kedua" id="tombolImporJson">⬆ Impor JSON</button>
+      <button class="tombol kedua" id="tombolEksporCsv">⬇ Ekspor CSV</button>
+      <button class="tombol kedua" id="tombolEksporCsvSemua">⬇ CSV semua bulan</button>
+    </div>
+    <input type="file" id="fileImporJson" class="sembunyi" accept=".json,application/json">
+    <div class="kecil" style="margin-top:12px;line-height:1.6">
+      <b>JSON</b> = cadangan lengkap semua bulan. Impor <b>digabung</b>: transaksi yang sudah ada tidak masuk dobel (dicek dari id transaksinya).<br>
+      <b>CSV</b> = tabel transaksi yang bisa dibuka di Excel. Ini file CSV asli, bukan Excel .xlsx.
+    </div>
+    <div class="kecil" id="hasilImpor" style="margin-top:8px;font-weight:700;color:var(--hijau)"></div>
+  </div>
+
+  <div class="judul">Reset</div>
+  <div class="kartu tumpuk">
+    <button class="tombol kedua" id="tombolResetAwal">↩ Kembali ke layar mulai (kosong)</button>
+    <button class="tombol bahaya" id="tombolKosongkan">🗑 Kosongkan semua data</button>
+    <div class="kecil">Dua-duanya minta konfirmasi dulu. Sesudah reset/kosong, data lama tidak bisa dikembalikan kecuali dari cadangan JSON yang pernah kamu ekspor.</div>
+  </div>
+</section>
+
+<!-- ============ 6. REKAP BULANAN ============ -->
+<section class="layar" id="layar-rekap">
+  <div class="judul" style="margin-top:2px" id="judulRekap">Rekap</div>
+  <div class="dua">
+    <div class="kartu"><div class="label">Gaji</div><div class="sedang" id="rekapGaji" style="margin-top:4px">Rp0</div></div>
+    <div class="kartu"><div class="label">Terpakai</div><div class="sedang" id="rekapTerpakai" style="margin-top:4px">Rp0</div></div>
+    <div class="kartu"><div class="label">Sisa jatah</div><div class="sedang" id="rekapSisa" style="margin-top:4px">Rp0</div></div>
+    <div class="kartu"><div class="label">Bisa dipakai</div><div class="sedang" id="rekapBisa" style="margin-top:4px">Rp0</div></div>
+  </div>
+  <div class="judul">Jatah vs terpakai per kelompok</div>
+  <div class="kartu">
+    <div class="kunci">
+      <span><i class="titik" style="background:#bbd8c2"></i> Jatah</span>
+      <span><i class="titik" style="background:#166534"></i> Terpakai</span>
+      <span><i class="titik" style="background:#ef4444"></i> Terpakai lewat jatah</span>
+    </div>
+    <div id="grafikRekap"></div>
+  </div>
+  <div class="kartu">
+    <div class="label" style="margin-bottom:8px">Ringkasan bulan ini</div>
+    <div class="kecil" id="ringkasanRekap" style="font-size:14px;color:var(--teks)"></div>
+  </div>
+  <div class="datagrid" style="margin-bottom:14px">
+    <button class="tombol kedua" id="tombolCsvRekap">⬇ CSV bulan ini</button>
+    <button class="tombol kedua" id="tombolJsonRekap">⬇ Cadangan JSON</button>
+  </div>
+</section>
+</main>
+
+<nav id="navBawah">
+  <button data-layar="beranda" class="on"><span class="ikon">🏠</span>Beranda</button>
+  <button data-layar="riwayat"><span class="ikon">🧾</span>Riwayat</button>
+  <button data-layar="tambah" class="tambah"><span class="ikon">+</span>Tambah</button>
+  <button data-layar="rekap"><span class="ikon">📊</span>Rekap</button>
+  <button data-layar="atur"><span class="ikon">⚙️</span>Atur %</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<!-- lembar edit transaksi -->
+<div class="overlay" id="overlayEdit">
+  <div class="lembar">
+    <h3 id="judulEdit">Edit transaksi</h3>
+    <p id="subEdit"></p>
+    <label class="isian" for="editNama">Nama</label>
+    <input type="text" id="editNama" autocomplete="off">
+    <label class="isian" for="editNominal">Nominal (Rp)</label>
+    <input type="number" id="editNominal" inputmode="numeric" min="0">
+    <label class="isian" for="editKategori" id="labelEditKategori">Kategori kelompok</label>
+    <select id="editKategori"></select>
+    <div class="duatombol">
+      <button class="tombol kedua" id="tombolBatalEdit">Batal</button>
+      <button class="tombol utama" id="tombolSimpanEdit">Simpan perubahan</button>
+    </div>
+    <button class="tombol bahaya" id="tombolHapusTrx" style="margin-top:10px">🗑 Hapus transaksi ini</button>
+  </div>
+</div>
+
+<!-- lembar konfirmasi umum -->
+<div class="overlay" id="overlayKonfirmasi">
+  <div class="lembar">
+    <h3 id="judulKonfirmasiUmum">Yakin, bro?</h3>
+    <p id="teksKonfirmasiUmum"></p>
+    <div class="duatombol">
+      <button class="tombol kedua" id="tombolBatalUmum">Batal</button>
+      <button class="tombol bahaya kuat" id="tombolYaUmum">Ya, lanjut</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+"use strict";
+/* ================= data dasar ================= */
+var APP_VERSION="1.0.0";
+var KUNCI_SIMPAN = "catatanKeuanganPwa.v1";
+var KELOMPOK = [
+  {id:"pokok",    nama:"Kebutuhan pokok",           warna:"#166534"},
+  {id:"cicilan",  nama:"Cicilan & tagihan",         warna:"#0e7490"},
+  {id:"tabungan", nama:"Tabungan",                  warna:"#7c3aed"},
+  {id:"transport",nama:"Transportasi & komunikasi", warna:"#d97706"},
+  {id:"pribadi",  nama:"Pribadi & jajan",           warna:"#db2777"},
+  {id:"keluarga", nama:"Keluarga & lain-lain",      warna:"#65a30d"}
+];
+var USULAN_AWAL = [40,15,15,10,10,10];
+var JENIS_MASUK = ["Gaji","Reimburse","Saldo awal","Lainnya"];
+var NAMA_BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+
+function persenAwal(){
+  var p={}; KELOMPOK.forEach(function(k,i){ p[k.id]=USULAN_AWAL[i]; }); return p;
+}
+function bulanBaruData(sumber){
+  return {
+    gaji: sumber ? sumber.gaji : 0,
+    minimal: sumber ? sumber.minimal : 0,
+    persen: sumber ? JSON.parse(JSON.stringify(sumber.persen)) : persenAwal()
+  };
+}
+function dataKosong(){
+  return {versi:1, sudahMulai:false, modeTerbawa:"tabungan", bulanAktif:"", bulan:{}, transaksi:[]};
+}
+var state = muat();
+function muat(){
+  try{
+    var mentah = localStorage.getItem(KUNCI_SIMPAN);
+    if(!mentah) return dataKosong();
+    var s = JSON.parse(mentah);
+    if(!s || typeof s!=="object" || !s.bulan || !Array.isArray(s.transaksi)) return dataKosong();
+    if(!s.modeTerbawa) s.modeTerbawa="tabungan";
+    if(s.sudahMulai && !s.bulan[s.bulanAktif]){
+      var kunci=Object.keys(s.bulan).sort();
+      s.bulanAktif = kunci.length ? kunci[kunci.length-1] : "";
+      if(!s.bulanAktif) s.sudahMulai=false;
+    }
+    return s;
+  }catch(e){ return dataKosong(); }
+}
+function simpan(){
+  try{ localStorage.setItem(KUNCI_SIMPAN, JSON.stringify(state)); }
+  catch(e){ toast("⚠️ Gagal menyimpan di perangkat ini. Ekspor JSON buat cadangan."); }
+}
+
+/* ================= bantu hitung ================= */
+function rp(n){ n=Math.round(n); return (n<0?"−Rp":"Rp") + Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,"."); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function katDari(id){ for(var i=0;i<KELOMPOK.length;i++) if(KELOMPOK[i].id===id) return KELOMPOK[i]; return null; }
+function namaKategori(id){
+  if(id==="luar") return "Di luar kelompok";
+  if(id==="pemasukan") return "Pemasukan";
+  var k=katDari(id); return k?k.nama:id;
+}
+function labelBulan(kunci){
+  var b=kunci.split("-"); return NAMA_BULAN[parseInt(b[1],10)-1]+" "+b[0];
+}
+function bulanBerikutnya(kunci){
+  var b=kunci.split("-"), th=parseInt(b[0],10), bl=parseInt(b[1],10)+1;
+  if(bl>12){ bl=1; th++; }
+  return th+"-"+("0"+bl).slice(-2);
+}
+function daftarBulan(){ return Object.keys(state.bulan).sort(); }
+function dataBulan(){ return state.bulan[state.bulanAktif]; }
+function gaji(){ return dataBulan().gaji||0; }
+function persenKat(id){ var p=dataBulan().persen||{}; return p[id]||0; }
+function terpakaiKatBulan(kunci,id){
+  var t=0; state.transaksi.forEach(function(x){ if(x.bulan===kunci&&x.jenis==="pengeluaran"&&x.kat===id) t+=x.nominal; }); return t;
+}
+function terbawaBerlaku(id){
+  return state.modeTerbawa==="semua" || (state.modeTerbawa==="tabungan" && id==="tabungan");
+}
+/* sisa jatah terbawa masuk ke bulanAktif: akumulasi sisa tiap bulan sebelumnya.
+   jatah bulan = % x gaji bulan itu + sisa terbawa dari bulan sebelumnya (kalau berlaku),
+   sisa bulan = jatah - terpakai; sisa negatif (jebol) ikut terbawa mengurangi. */
+function terbawaKat(id){
+  if(!terbawaBerlaku(id)) return 0;
+  var sisa=0;
+  daftarBulan().forEach(function(kunci){
+    if(kunci>=state.bulanAktif) return;
+    var d=state.bulan[kunci], persen=(d.persen&&d.persen[id])||0;
+    var jatah=(d.gaji||0)*persen/100 + sisa;
+    sisa = jatah - terpakaiKatBulan(kunci,id);
+  });
+  return sisa;
+}
+function jatahDasarKat(id){ return gaji()*persenKat(id)/100; }
+function jatahKat(id){ return jatahDasarKat(id) + terbawaKat(id); }
+function totalTerbawa(){ var t=0; KELOMPOK.forEach(function(k){ t+=terbawaKat(k.id); }); return t; }
+function jatahTotal(){ return gaji() + totalTerbawa(); }
+function trxBulan(){
+  return state.transaksi.filter(function(x){ return x.bulan===state.bulanAktif; });
+}
+function terpakaiKat(id){
+  var t=0; trxBulan().forEach(function(x){ if(x.jenis==="pengeluaran"&&x.kat===id) t+=x.nominal; }); return t;
+}
+function totalTerpakaiKelompok(){
+  var t=0; KELOMPOK.forEach(function(k){ t+=terpakaiKat(k.id); }); return t;
+}
+function totalPemasukanBulan(){
+  var t=0; trxBulan().forEach(function(x){ if(x.jenis==="pemasukan") t+=x.nominal; }); return t;
+}
+function totalLuarBulan(){
+  var t=0; trxBulan().forEach(function(x){ if(x.jenis==="pengeluaran"&&x.kat==="luar") t+=x.nominal; }); return t;
+}
+function saldoSampaiBulanAktif(){
+  var t=0;
+  state.transaksi.forEach(function(x){
+    if(x.bulan<=state.bulanAktif) t += (x.jenis==="pemasukan" ? x.nominal : -x.nominal);
+  });
+  return t;
+}
+function bisaDipakai(){ return saldoSampaiBulanAktif() - (dataBulan().minimal||0); }
+function statusDari(terpakai,jatah){
+  if(jatah<=0) return terpakai>0 ? {teks:"Jebol",kelas:"jebol"} : {teks:"Aman",kelas:""};
+  var p=terpakai/jatah*100;
+  if(p>100) return {teks:"Jebol",kelas:"jebol"};
+  if(p>=70) return {teks:"Hampir habis",kelas:"hampir"};
+  return {teks:"Aman",kelas:""};
+}
+function idBaru(){
+  return "trx-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,9);
+}
+function cariTrx(id){
+  for(var i=0;i<state.transaksi.length;i++) if(state.transaksi[i].id===id) return state.transaksi[i];
+  return null;
+}
+function gajiTrxBulanAktif(){
+  var hasil=null;
+  trxBulan().forEach(function(x){ if(x.jenis==="pemasukan"&&x.sub==="Gaji") hasil=x; });
+  return hasil;
+}
+
+/* ================= navigasi ================= */
+var layarAktif="beranda";
+function keLayar(nama){
+  layarAktif=nama;
+  ["mulai","beranda","rincian","tambah","riwayat","atur","rekap"].forEach(function(n){
+    document.getElementById("layar-"+n).classList.toggle("aktif", n===nama);
+  });
+  document.querySelectorAll("#navBawah button").forEach(function(b){
+    b.classList.toggle("on", b.dataset.layar===nama || (nama==="rincian"&&b.dataset.layar==="beranda"));
+  });
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("#navBawah button").forEach(function(b){
+  b.addEventListener("click", function(){ keLayar(b.dataset.layar); });
+});
+document.getElementById("balikBeranda").addEventListener("click", function(){ keLayar("beranda"); });
+
+var toastTimer=null;
+function toast(pesan){
+  var t=document.getElementById("toast");
+  t.textContent=pesan; t.classList.add("tampil");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ t.classList.remove("tampil"); }, 3600);
+}
+
+/* ================= bulan ================= */
+function gambarBulanBar(){
+  var daftar=daftarBulan(), idx=daftar.indexOf(state.bulanAktif);
+  document.getElementById("namaBulanAktif").textContent=labelBulan(state.bulanAktif);
+  document.getElementById("bulanSebelum").disabled = idx<=0;
+  document.getElementById("bulanSesudah").disabled = idx<0 || idx>=daftar.length-1;
+}
+function pindahBulan(kunci){
+  if(!state.bulan[kunci]) return;
+  state.bulanAktif=kunci; simpan();
+  sinkronDraftAtur(); gambarSemua();
+  toast("Bulan "+labelBulan(kunci)+" dibuka. Datanya terpisah dari bulan lain.");
+}
+document.getElementById("bulanSebelum").addEventListener("click", function(){
+  var d=daftarBulan(), i=d.indexOf(state.bulanAktif);
+  if(i>0) pindahBulan(d[i-1]);
+});
+document.getElementById("bulanSesudah").addEventListener("click", function(){
+  var d=daftarBulan(), i=d.indexOf(state.bulanAktif);
+  if(i>=0&&i<d.length-1) pindahBulan(d[i+1]);
+});
+function mulaiBulanBaru(kunciTujuan){
+  var daftar=daftarBulan();
+  var tujuan=kunciTujuan || bulanBerikutnya(daftar[daftar.length-1]);
+  if(state.bulan[tujuan]){ pindahBulan(tujuan); return; }
+  state.bulan[tujuan]=bulanBaruData(dataBulan());
+  state.bulanAktif=tujuan; simpan();
+  sinkronDraftAtur(); gambarSemua(); keLayar("beranda");
+  toast("✅ Bulan "+labelBulan(tujuan)+" dimulai. Gaji & persentase disalin dari bulan sebelumnya, transaksi mulai kosong. Catat gaji masuknya di Tambah → Pemasukan.");
+}
+document.getElementById("tombolBulanBaru").addEventListener("click", function(){ mulaiBulanBaru(null); });
+document.getElementById("tombolBulanBaru2").addEventListener("click", function(){ mulaiBulanBaru(null); });
+document.getElementById("tombolTambahBulanTertentu").addEventListener("click", function(){
+  var v=document.getElementById("inBulanTambah").value;
+  if(!/^\d{4}-\d{2}$/.test(v||"")){ toast("Pilih dulu bulannya, bro."); return; }
+  mulaiBulanBaru(v);
+});
+
+/* ================= baris transaksi ================= */
+function htmlTrx(x){
+  var masuk=x.jenis==="pemasukan";
+  var chipKelas=masuk?"masuk":(x.kat==="luar"?"luar":"");
+  var label=masuk?(x.sub||"Pemasukan"):namaKategori(x.kat);
+  return '<button type="button" class="trx" data-edit-id="'+esc(x.id)+'">'
+    +'<span style="min-width:0"><span class="nm" style="display:block">'+esc(x.nama)+'</span>'
+    +'<span class="kt" style="display:block"><span class="chip-kat '+chipKelas+'">'+esc(label)+'</span> '+esc(labelBulan(x.bulan))+'</span></span>'
+    +'<span class="amt'+(masuk?" masuk":"")+'">'+(masuk?"+":"")+rp(x.nominal)+'</span></button>';
+}
+function pasangKlikEdit(wadah){
+  wadah.querySelectorAll("[data-edit-id]").forEach(function(el){
+    el.addEventListener("click", function(){ bukaEdit(el.dataset.editId); });
+  });
+}
+
+/* ================= 1. beranda ================= */
+function gambarBeranda(){
+  var saldo=saldoSampaiBulanAktif(), minimal=dataBulan().minimal||0, tt=totalTerpakaiKelompok();
+  document.getElementById("saldo").textContent=rp(saldo);
+  document.getElementById("minimalTampil").textContent=rp(minimal);
+  document.getElementById("bisaDipakai").textContent=rp(saldo-minimal);
+  document.getElementById("labelJatahGaji").textContent="Jatah "+labelBulan(state.bulanAktif)+" — gaji "+rp(gaji())+(totalTerbawa()!==0?" + terbawa "+rp(totalTerbawa()):"");
+  document.getElementById("totalTerpakai").textContent=rp(tt);
+  document.getElementById("jatahTotalTampil").textContent=rp(jatahTotal());
+  document.getElementById("sisaJatahTotal").textContent=rp(jatahTotal()-tt);
+  var catatan=document.getElementById("catatanGajiBulan");
+  if(gaji()>0 && !gajiTrxBulanAktif()){
+    catatan.innerHTML="⚠️ Gaji "+esc(labelBulan(state.bulanAktif))+" belum dicatat sebagai pemasukan, jadi belum masuk saldo. Catat di <b>Tambah → Pemasukan</b> sesudah gajian.";
+  }else{ catatan.textContent=""; }
+
+  var r=54,c=2*Math.PI*r,mulai=0,svg="";
+  svg+='<circle cx="66" cy="66" r="'+r+'" fill="none" stroke="#e7f0e7" stroke-width="17"/>';
+  KELOMPOK.forEach(function(k){
+    var panjang=c*persenKat(k.id)/100;
+    if(panjang>0){
+      svg+='<circle cx="66" cy="66" r="'+r+'" fill="none" stroke="'+k.warna+'" stroke-width="17" stroke-dasharray="'+Math.max(panjang-2,0)+' '+(c-panjang+2)+'" stroke-dashoffset="'+(-mulai)+'"/>';
+    }
+    mulai+=panjang;
+  });
+  document.getElementById("cincinSvg").innerHTML=svg;
+  document.getElementById("legenda").innerHTML=KELOMPOK.map(function(k){
+    return '<div><span class="titik" style="background:'+k.warna+'"></span><span class="nm">'+esc(k.nama)+'</span><b>'+persenKat(k.id)+'%</b></div>';
+  }).join("");
+
+  document.getElementById("daftarKelompok").innerHTML=KELOMPOK.map(function(k){
+    var j=jatahKat(k.id),t=terpakaiKat(k.id),sisa=j-t,st=statusDari(t,j),tb=terbawaKat(k.id);
+    var lebar=j>0?Math.max(0,Math.min(100,sisa/j*100)):0;
+    return '<button class="kelompok" data-rincian="'+k.id+'">'
+      +'<span class="baris"><span><span class="nama-k">'+esc(k.nama)+'</span> <span class="persen">'+persenKat(k.id)+'%</span></span>'
+      +'<span class="status '+st.kelas+'">'+st.teks+'</span></span>'
+      +'<span class="bar"><i class="'+st.kelas+'" style="width:'+lebar+'%"></i></span>'
+      +(tb!==0?'<span class="baris"><span class="kecil">Terbawa dari bulan sebelumnya: <b>'+rp(tb)+'</b></span><span></span></span>':"")
+      +'<span class="baris"><span class="kecil">Jatah '+rp(j)+' · terpakai '+rp(t)+'</span>'
+      +'<span class="sisa-k">Sisa '+rp(sisa)+'</span></span></button>';
+  }).join("");
+  document.querySelectorAll("[data-rincian]").forEach(function(el){
+    el.addEventListener("click", function(){ bukaRincian(el.dataset.rincian); });
+  });
+
+  var luar=trxBulan().filter(function(x){ return x.jenis==="pengeluaran"&&x.kat==="luar"; });
+  var wadahLuar=document.getElementById("isiLuarKelompok");
+  if(luar.length){
+    wadahLuar.innerHTML=luar.map(htmlTrx).join("");
+    pasangKlikEdit(wadahLuar);
+  }else{
+    wadahLuar.innerHTML='<div class="kecil" style="margin:8px 0">Belum ada pengeluaran di luar kelompok bulan ini.</div>';
+  }
+}
+
+/* ================= 2. rincian ================= */
+var rincianAktif="pokok";
+function bukaRincian(id){
+  rincianAktif=id;
+  var k=katDari(id),j=jatahKat(id),t=terpakaiKat(id),sisa=j-t,st=statusDari(t,j);
+  var lebar=j>0?Math.max(0,Math.min(100,sisa/j*100)):0;
+  document.getElementById("rincianKepala").innerHTML=
+      '<div class="baris"><span class="nama-k" style="font-size:19px">'+esc(k.nama)+'</span><span class="status '+st.kelas+'">'+st.teks+'</span></div>'
+    +'<div class="kecil">Jatah '+persenKat(id)+'% dari gaji '+rp(gaji())+' · '+esc(labelBulan(state.bulanAktif))+'</div>'
+    +'<div class="bar"><i class="'+st.kelas+'" style="width:'+lebar+'%"></i></div>'
+    +'<div class="baris"><span class="kecil">Jatah dari gaji bulan ini</span><b>'+rp(jatahDasarKat(id))+'</b></div>'
+    +(terbawaKat(id)!==0?'<div class="baris"><span class="kecil">Terbawa dari bulan sebelumnya</span><b>'+rp(terbawaKat(id))+'</b></div>':"")
+    +'<div class="baris"><span class="kecil">Jatah total</span><b>'+rp(j)+'</b></div>'
+    +'<div class="baris"><span class="kecil">Sudah terpakai</span><b>'+rp(t)+'</b></div>'
+    +'<div class="baris"><span class="kecil">Sisa jatah</span><b class="sisa-k">'+rp(sisa)+'</b></div>';
+  var isi=trxBulan().filter(function(x){ return x.jenis==="pengeluaran"&&x.kat===id; });
+  var wadah=document.getElementById("rincianIsi");
+  wadah.innerHTML=isi.length?isi.slice().reverse().map(htmlTrx).join("")
+    :'<div class="kosong">Belum ada pengeluaran di kelompok ini.<br>Jatahnya masih utuh '+rp(j)+'.</div>';
+  pasangKlikEdit(wadah);
+  document.getElementById("tombolTambahDiKelompok").onclick=function(){
+    tampilFormTambah("pengeluaran"); pilihKategori(id,true); keLayar("tambah");
+  };
+  keLayar("rincian");
+}
+
+/* ================= 3. tambah pengeluaran ================= */
+var kategoriPilih="pokok", kategoriManual=false;
+var KATA_KUNCI=[
+  {kat:"luar",kata:["reimburse","talangan","titipan"]},
+  {kat:"transport",kata:["bensin","paket internet","internet","pulsa","kuota","ojek","parkir","tol","angkot","bengkel","oli","transport","grab","gojek","bahan bakar"]},
+  {kat:"cicilan",kata:["cicil","paylater","tagihan","kredit","angsuran","listrik","token","bpjs","air pdam","pdam","pinjaman"]},
+  {kat:"tabungan",kata:["tabung","nabung","investasi","deposito","emas","saham","reksadana"]},
+  {kat:"keluarga",kata:["keluarga","orang tua","adik","kakak","kirim uang","nafkah"]},
+  {kat:"pribadi",kata:["jajan","martabak","warnet","kopi","makan di luar","nongkrong","game","baju","sepatu","rokok","hiburan","nonton"]},
+  {kat:"pokok",kata:["beras","sembako","stock","stok","koper","sabun","dapur","belanja","minyak","gula","telur","sayur","daging","ayam","ikan","keperluan"]}
+];
+function usulKategori(nama){
+  var n=nama.toLowerCase();
+  for(var i=0;i<KATA_KUNCI.length;i++)
+    for(var j=0;j<KATA_KUNCI[i].kata.length;j++)
+      if(n.indexOf(KATA_KUNCI[i].kata[j])>=0) return KATA_KUNCI[i].kat;
+  return null;
+}
+function gambarChipsKategori(){
+  var pilihan=KELOMPOK.concat([{id:"luar",nama:"Di luar kelompok"}]);
+  document.getElementById("chipsKategori").innerHTML=pilihan.map(function(k){
+    return '<button type="button" class="chip'+(k.id===kategoriPilih?" pilih":"")+'" data-kat="'+k.id+'">'+esc(k.nama)+'</button>';
+  }).join("");
+  document.querySelectorAll("#chipsKategori .chip").forEach(function(ch){
+    ch.addEventListener("click", function(){ pilihKategori(ch.dataset.kat,true); });
+  });
+}
+function pilihKategori(id,manual){
+  kategoriPilih=id; if(manual) kategoriManual=true;
+  gambarChipsKategori(); gambarPratinjau(); sembunyiKonfirmasi();
+}
+function nominalDari(id){
+  var v=parseInt(document.getElementById(id).value,10);
+  return isNaN(v)||v<0?0:v;
+}
+function gambarPratinjau(){
+  var n=nominalDari("inNominal");
+  if(kategoriPilih==="luar"){
+    document.getElementById("pratinjau").innerHTML=
+        '<div class="label" style="margin-bottom:8px">Pratinjau dampak — Di luar kelompok</div>'
+      +'<div class="baris"><span>Pengeluaran ini</span><b>'+(n?rp(n):"—")+'</b></div>'
+      +'<div class="baris"><span>Jatah kelompok</span><b>Tidak berkurang</b></div>'
+      +'<div class="baris"><span>Saldo sesudahnya</span><b>'+rp(saldoSampaiBulanAktif()-n)+'</b></div>'
+      +'<div class="baris"><span>Bisa dipakai sesudahnya</span><b>'+rp(bisaDipakai()-n)+'</b></div>';
+    return;
+  }
+  var k=katDari(kategoriPilih),j=jatahKat(k.id),t=terpakaiKat(k.id);
+  var sisaSesudah=j-t-n, st=statusDari(t+n,j);
+  document.getElementById("pratinjau").innerHTML=
+      '<div class="label" style="margin-bottom:8px">Pratinjau dampak ke '+esc(k.nama)+'</div>'
+    +'<div class="baris"><span>Jatah kelompok</span><b>'+rp(j)+'</b></div>'
+    +'<div class="baris"><span>Terpakai sekarang</span><b>'+rp(t)+'</b></div>'
+    +'<div class="baris"><span>Pengeluaran ini</span><b>'+(n?rp(n):"—")+'</b></div>'
+    +'<div class="baris"><span>Sisa sesudahnya</span><b style="color:'+(sisaSesudah<0?"var(--merah)":"var(--hijau)")+'">'+rp(sisaSesudah)+'</b></div>'
+    +'<div class="baris"><span>Status sesudahnya</span><span class="status '+st.kelas+'">'+st.teks+'</span></div>'
+    +(sisaSesudah<0?'<div class="kecil" style="color:var(--merah);margin-top:8px">⚠️ Lewat jatah '+rp(-sisaSesudah)+'. Tetap bisa disimpan, tapi statusnya Jebol.</div>':"");
+}
+function sembunyiKonfirmasi(){
+  document.getElementById("kotakKonfirmasi").classList.remove("tampil");
+  document.getElementById("langkah1").classList.add("on");
+  document.getElementById("langkah2").classList.remove("on");
+  document.getElementById("langkah3").classList.remove("on");
+}
+document.getElementById("inNama").addEventListener("input", function(){
+  var nama=this.value.trim();
+  if(!kategoriManual){
+    var usul=usulKategori(nama);
+    if(usul){
+      kategoriPilih=usul; gambarChipsKategori();
+      document.getElementById("saranKategori").innerHTML="Dari namanya, kategorinya kuusulkan: <b>"+esc(namaKategori(usul))+"</b>. Nanti kamu cek dulu sebelum masuk.";
+    }else if(nama){
+      document.getElementById("saranKategori").textContent="Belum ketebak kategorinya dari nama itu. Pilih sendiri di bawah, nanti tetap kamu cek dulu.";
+    }
+  }
+  gambarPratinjau(); sembunyiKonfirmasi();
+});
+document.getElementById("inNominal").addEventListener("input", function(){ gambarPratinjau(); sembunyiKonfirmasi(); });
+
+document.getElementById("tombolCekKategori").addEventListener("click", function(){
+  var nama=document.getElementById("inNama").value.trim(),n=nominalDari("inNominal");
+  if(!nama){ toast("Isi dulu buat apanya, bro."); document.getElementById("inNama").focus(); return; }
+  if(!n){ toast("Nominalnya belum diisi, bro."); document.getElementById("inNominal").focus(); return; }
+  var sisaTeks;
+  if(kategoriPilih==="luar"){
+    sisaTeks="Ini di luar kelompok, jadi jatah kelompok tidak berkurang. Saldo sesudahnya jadi <b>"+rp(saldoSampaiBulanAktif()-n)+"</b>.";
+  }else{
+    var k=katDari(kategoriPilih),sisa=jatahKat(k.id)-terpakaiKat(k.id)-n;
+    sisaTeks="Sesudah ini, sisa jatah "+esc(k.nama)+" jadi <b>"+rp(sisa)+"</b>.";
+  }
+  document.getElementById("teksKonfirmasi").innerHTML=
+    "<b>"+esc(nama)+"</b> sebesar <b>"+rp(n)+"</b> diajukan masuk <b>"+esc(namaKategori(kategoriPilih))+"</b> untuk "+esc(labelBulan(state.bulanAktif))+". "
+    +sisaTeks+" Sudah pas kategorinya?";
+  document.getElementById("kotakKonfirmasi").classList.add("tampil");
+  document.getElementById("langkah1").classList.remove("on");
+  document.getElementById("langkah2").classList.add("on");
+  document.getElementById("kotakKonfirmasi").scrollIntoView({behavior:"smooth",block:"center"});
+});
+document.getElementById("tombolGantiKategori").addEventListener("click", function(){
+  sembunyiKonfirmasi(); kategoriManual=true;
+  document.getElementById("saranKategori").textContent="Oke, pilih sendiri kategorinya di bawah ini, lalu cek lagi.";
+  document.getElementById("chipsKategori").scrollIntoView({behavior:"smooth",block:"center"});
+});
+document.getElementById("tombolSimpan").addEventListener("click", function(){
+  var nama=document.getElementById("inNama").value.trim(),n=nominalDari("inNominal");
+  if(!nama||!n) return;
+  state.transaksi.push({id:idBaru(),bulan:state.bulanAktif,jenis:"pengeluaran",nama:nama,nominal:n,kat:kategoriPilih,sub:""});
+  simpan();
+  document.getElementById("langkah2").classList.remove("on");
+  document.getElementById("langkah3").classList.add("on");
+  gambarSemua();
+  toast("✅ Tersimpan: "+nama+" "+rp(n)+" ke "+namaKategori(kategoriPilih)+". Angka di Beranda sudah ikut berubah.");
+  document.getElementById("inNama").value=""; document.getElementById("inNominal").value="";
+  kategoriManual=false;
+  document.getElementById("saranKategori").textContent="Ketik namanya, nanti kategorinya kuusulkan. Bisa kamu ganti sendiri sebelum disimpan.";
+  gambarPratinjau();
+  var tujuan=kategoriPilih;
+  setTimeout(function(){
+    sembunyiKonfirmasi();
+    if(tujuan==="luar") keLayar("beranda"); else bukaRincian(tujuan);
+  },650);
+});
+
+/* ================= 3b. tambah pemasukan ================= */
+var jenisMasukPilih="Lainnya";
+function tampilFormTambah(jenis){
+  var keluar=jenis==="pengeluaran";
+  document.getElementById("formPengeluaran").style.display=keluar?"":"none";
+  document.getElementById("formPemasukan").style.display=keluar?"none":"";
+  document.getElementById("tabPengeluaran").classList.toggle("on",keluar);
+  document.getElementById("tabPemasukan").classList.toggle("on",!keluar);
+  document.getElementById("judulTambah").textContent=keluar?"Tambah pengeluaran":"Tambah pemasukan";
+}
+document.getElementById("tabPengeluaran").addEventListener("click", function(){ tampilFormTambah("pengeluaran"); });
+document.getElementById("tabPemasukan").addEventListener("click", function(){ tampilFormTambah("pemasukan"); });
+function gambarChipsJenisMasuk(){
+  document.getElementById("chipsJenisMasuk").innerHTML=JENIS_MASUK.map(function(j){
+    return '<button type="button" class="chip'+(j===jenisMasukPilih?" pilih":"")+'" data-jenis="'+esc(j)+'">'+esc(j)+'</button>';
+  }).join("");
+  document.querySelectorAll("#chipsJenisMasuk .chip").forEach(function(ch){
+    ch.addEventListener("click", function(){
+      jenisMasukPilih=ch.dataset.jenis;
+      if(jenisMasukPilih==="Gaji"){
+        var namaEl=document.getElementById("inMasukNama"),nomEl=document.getElementById("inMasukNominal");
+        if(!namaEl.value.trim()) namaEl.value="Gaji "+labelBulan(state.bulanAktif);
+        if(!nominalDari("inMasukNominal")&&gaji()>0) nomEl.value=gaji();
+      }
+      gambarChipsJenisMasuk(); gambarPratinjauMasuk(); sembunyiKonfirmasiMasuk();
+    });
+  });
+}
+function gambarPratinjauMasuk(){
+  var n=nominalDari("inMasukNominal");
+  document.getElementById("pratinjauMasuk").innerHTML=
+      '<div class="label" style="margin-bottom:8px">Pratinjau dampak ke saldo</div>'
+    +'<div class="baris"><span>Saldo sekarang</span><b>'+rp(saldoSampaiBulanAktif())+'</b></div>'
+    +'<div class="baris"><span>Pemasukan ini</span><b>'+(n?"+"+rp(n):"—")+'</b></div>'
+    +'<div class="baris"><span>Saldo sesudahnya</span><b>'+rp(saldoSampaiBulanAktif()+n)+'</b></div>'
+    +'<div class="baris"><span>Bisa dipakai sesudahnya</span><b>'+rp(bisaDipakai()+n)+'</b></div>'
+    +(jenisMasukPilih==="Gaji"&&n&&n!==gaji()
+      ?'<div class="kecil" style="margin-top:8px">Gaji bulan ini akan disesuaikan dari '+rp(gaji())+' jadi '+rp(n)+', jatah kelompok ikut berubah.</div>':"");
+}
+function sembunyiKonfirmasiMasuk(){
+  document.getElementById("kotakKonfirmasiMasuk").classList.remove("tampil");
+}
+document.getElementById("inMasukNama").addEventListener("input", function(){ sembunyiKonfirmasiMasuk(); });
+document.getElementById("inMasukNominal").addEventListener("input", function(){ gambarPratinjauMasuk(); sembunyiKonfirmasiMasuk(); });
+document.getElementById("tombolCekMasuk").addEventListener("click", function(){
+  var nama=document.getElementById("inMasukNama").value.trim(),n=nominalDari("inMasukNominal");
+  if(!nama){ toast("Isi dulu pemasukan dari apanya, bro."); document.getElementById("inMasukNama").focus(); return; }
+  if(!n){ toast("Nominalnya belum diisi, bro."); document.getElementById("inMasukNominal").focus(); return; }
+  document.getElementById("teksKonfirmasiMasuk").innerHTML=
+    "<b>"+esc(nama)+"</b> sebesar <b>+"+rp(n)+"</b> ("+esc(jenisMasukPilih)+") masuk ke "+esc(labelBulan(state.bulanAktif))+". "
+    +"Saldo sesudahnya jadi <b>"+rp(saldoSampaiBulanAktif()+n)+"</b>, bisa dipakai <b>"+rp(bisaDipakai()+n)+"</b>. Sudah pas?";
+  document.getElementById("kotakKonfirmasiMasuk").classList.add("tampil");
+  document.getElementById("kotakKonfirmasiMasuk").scrollIntoView({behavior:"smooth",block:"center"});
+});
+document.getElementById("tombolBatalMasuk").addEventListener("click", sembunyiKonfirmasiMasuk);
+document.getElementById("tombolSimpanMasuk").addEventListener("click", function(){
+  var nama=document.getElementById("inMasukNama").value.trim(),n=nominalDari("inMasukNominal");
+  if(!nama||!n) return;
+  state.transaksi.push({id:idBaru(),bulan:state.bulanAktif,jenis:"pemasukan",nama:nama,nominal:n,kat:"pemasukan",sub:jenisMasukPilih});
+  if(jenisMasukPilih==="Gaji") dataBulan().gaji=n;
+  simpan(); gambarSemua();
+  toast("✅ Pemasukan tersimpan: "+nama+" +"+rp(n)+". Saldo sekarang "+rp(saldoSampaiBulanAktif())+".");
+  document.getElementById("inMasukNama").value=""; document.getElementById("inMasukNominal").value="";
+  jenisMasukPilih="Lainnya"; gambarChipsJenisMasuk(); gambarPratinjauMasuk(); sembunyiKonfirmasiMasuk();
+  setTimeout(function(){ keLayar("beranda"); },650);
+});
+
+/* ================= 4. riwayat ================= */
+var filterAktif="semua";
+function gambarRiwayat(){
+  document.getElementById("judulRiwayat").textContent="Riwayat transaksi — "+labelBulan(state.bulanAktif);
+  var pilihan=[{id:"semua",nama:"Semua"}].concat(KELOMPOK)
+    .concat([{id:"luar",nama:"Di luar kelompok"},{id:"pemasukan",nama:"Pemasukan"}]);
+  document.getElementById("filterRiwayat").innerHTML=pilihan.map(function(p){
+    return '<button class="chip'+(p.id===filterAktif?" pilih":"")+'" data-filter="'+p.id+'">'+esc(p.nama)+'</button>';
+  }).join("");
+  document.querySelectorAll("#filterRiwayat .chip").forEach(function(ch){
+    ch.addEventListener("click", function(){ filterAktif=ch.dataset.filter; gambarRiwayat(); });
+  });
+  var kata=(document.getElementById("cariRiwayat").value||"").trim().toLowerCase();
+  var daftar=trxBulan().filter(function(x){
+    var cocokFilter = filterAktif==="semua"
+      || (filterAktif==="pemasukan" ? x.jenis==="pemasukan" : (x.jenis==="pengeluaran"&&x.kat===filterAktif));
+    var cocokCari = !kata || x.nama.toLowerCase().indexOf(kata)>=0;
+    return cocokFilter&&cocokCari;
+  });
+  var masuk=0,keluar=0;
+  daftar.forEach(function(x){ if(x.jenis==="pemasukan") masuk+=x.nominal; else keluar+=x.nominal; });
+  document.getElementById("ringkasanRiwayat").innerHTML=
+      '<div class="baris"><span class="label">Yang tampil</span><b>'+daftar.length+' transaksi</b></div>'
+    +'<div class="baris"><span class="kecil">Pemasukan tampil</span><b style="color:var(--hijau2)">+'+rp(masuk)+'</b></div>'
+    +'<div class="baris"><span class="kecil">Pengeluaran tampil</span><b>'+rp(keluar)+'</b></div>'
+    +'<div class="baris"><span class="kecil">Selisih tampil</span><b class="sedang">'+rp(masuk-keluar)+'</b></div>';
+  var wadah=document.getElementById("daftarRiwayat");
+  wadah.innerHTML=daftar.length?daftar.slice().reverse().map(htmlTrx).join("")
+    :'<div class="kosong">Tidak ada transaksi yang cocok.<br>Coba ganti filter atau kata pencariannya.</div>';
+  pasangKlikEdit(wadah);
+}
+document.getElementById("cariRiwayat").addEventListener("input", gambarRiwayat);
+
+/* ================= 5. atur persentase ================= */
+var persenDraft=[], gajiDraft=0, minimalDraft=0;
+function sinkronDraftAtur(){
+  persenDraft=KELOMPOK.map(function(k){ return persenKat(k.id); });
+  gajiDraft=gaji(); minimalDraft=dataBulan().minimal||0;
+}
+function gambarAtur(){
+  document.getElementById("catatanAtur").innerHTML=
+    "Gaji "+esc(labelBulan(state.bulanAktif))+" dibagi ke 6 kelompok. Geser slider atau ketik angkanya — jatahnya langsung ikut berubah. "
+    +"Label persentase ini masih <b>usulan, belum dikunci</b>.";
+  document.getElementById("inGajiAtur").value=gajiDraft||"";
+  document.getElementById("inMinimalAtur").value=minimalDraft||"";
+  document.getElementById("daftarAtur").innerHTML=KELOMPOK.map(function(k,i){
+    return '<div class="atur"><div class="atas"><b>'+esc(k.nama)+'</b>'
+      +'<span class="angka"><input type="number" min="0" max="100" value="'+persenDraft[i]+'" data-idx="'+i+'" class="inPersen" id="persenAngka-'+i+'" aria-label="Persentase '+esc(k.nama)+'">%</span></div>'
+      +'<input type="range" min="0" max="60" step="1" value="'+Math.min(persenDraft[i],60)+'" data-idx="'+i+'" class="sliderPersen" id="sliderPersen-'+i+'" aria-label="Slider '+esc(k.nama)+'">'
+      +'<div class="kecil" id="jatahAtur-'+i+'"></div></div>';
+  }).join("");
+  document.querySelectorAll(".sliderPersen").forEach(function(s){
+    s.addEventListener("input", function(){
+      persenDraft[+s.dataset.idx]=+s.value;
+      document.getElementById("persenAngka-"+s.dataset.idx).value=s.value;
+      perbaruiTeksAtur();
+    });
+  });
+  document.querySelectorAll(".inPersen").forEach(function(inp){
+    inp.addEventListener("input", function(){
+      var v=parseInt(inp.value,10); if(isNaN(v)||v<0)v=0; if(v>100)v=100;
+      persenDraft[+inp.dataset.idx]=v;
+      document.getElementById("sliderPersen-"+inp.dataset.idx).value=Math.min(v,60);
+      perbaruiTeksAtur();
+    });
+  });
+  perbaruiTeksAtur();
+}
+function perbaruiTeksAtur(){
+  KELOMPOK.forEach(function(k,i){
+    var jatahDraft=gajiDraft*persenDraft[i]/100+terbawaKat(k.id),t=terpakaiKat(k.id);
+    var el=document.getElementById("jatahAtur-"+i);
+    if(el) el.innerHTML="Jatah jadi <b>"+rp(jatahDraft)+"</b> · terpakai "+rp(t)+" · sisa <b>"+rp(jatahDraft-t)+"</b>";
+  });
+  var total=persenDraft.reduce(function(a,b){return a+b;},0);
+  var peringatan=document.getElementById("peringatanTotal"),ok=document.getElementById("okTotal");
+  if(total!==100){
+    peringatan.innerHTML="⚠️ Totalnya baru <b>"+total+"%</b>, belum 100%. "
+      +(total<100?"Masih ada <b>"+(100-total)+"%</b> ("+rp(gajiDraft*(100-total)/100)+") yang belum dibagi."
+                  :"Kelebihan <b>"+(total-100)+"%</b> ("+rp(gajiDraft*(total-100)/100)+") dari gaji.")
+      +" Persentase belum bisa dipakai sebelum pas 100%.";
+    peringatan.classList.add("tampil"); ok.classList.remove("tampil");
+    document.getElementById("tombolPakaiPersen").disabled=true;
+  }else{
+    peringatan.classList.remove("tampil");
+    ok.textContent="✅ Total pas 100%. Jatah dari gaji = "+rp(gajiDraft)+(totalTerbawa()!==0?", ditambah terbawa "+rp(totalTerbawa())+" jadi "+rp(gajiDraft+totalTerbawa()):"")+".";
+    ok.classList.add("tampil");
+    document.getElementById("tombolPakaiPersen").disabled=false;
+  }
+}
+document.getElementById("inGajiAtur").addEventListener("input", function(){
+  gajiDraft=nominalDari("inGajiAtur"); perbaruiTeksAtur();
+});
+document.getElementById("inMinimalAtur").addEventListener("input", function(){
+  minimalDraft=nominalDari("inMinimalAtur");
+});
+document.getElementById("tombolPakaiPersen").addEventListener("click", function(){
+  var total=persenDraft.reduce(function(a,b){return a+b;},0);
+  if(total!==100) return;
+  var d=dataBulan(),gajiLama=d.gaji;
+  KELOMPOK.forEach(function(k,i){ d.persen[k.id]=persenDraft[i]; });
+  d.gaji=gajiDraft; d.minimal=minimalDraft;
+  var g=gajiTrxBulanAktif(),catatan="";
+  if(g&&g.nominal!==gajiDraft){ g.nominal=gajiDraft; catatan=" Pemasukan gaji disesuaikan dari "+rp(gajiLama)+" jadi "+rp(gajiDraft)+"."; }
+  simpan(); gambarSemua();
+  toast("✅ Persentase & gaji dipakai untuk "+labelBulan(state.bulanAktif)+"."+catatan);
+  keLayar("beranda");
+});
+document.getElementById("tombolResetPersen").addEventListener("click", function(){
+  persenDraft=USULAN_AWAL.slice(); gambarAtur();
+  toast("Balik ke usulan awal 40/15/15/10/10/10. Ketuk “Pakai persentase ini” buat menerapkannya.");
+});
+
+/* ================= 6. rekap ================= */
+function gambarRekap(){
+  var tt=totalTerpakaiKelompok();
+  document.getElementById("judulRekap").textContent="Rekap "+labelBulan(state.bulanAktif);
+  document.getElementById("rekapGaji").textContent=rp(gaji());
+  document.getElementById("rekapTerpakai").textContent=rp(tt);
+  document.getElementById("rekapSisa").textContent=rp(jatahTotal()-tt);
+  document.getElementById("rekapBisa").textContent=rp(bisaDipakai());
+  var maks=0; KELOMPOK.forEach(function(k){ maks=Math.max(maks,jatahKat(k.id),terpakaiKat(k.id)); });
+  document.getElementById("grafikRekap").innerHTML=KELOMPOK.map(function(k){
+    var j=jatahKat(k.id),t=terpakaiKat(k.id),st=statusDari(t,j);
+    return '<div class="grafik-baris"><div class="nm">'+esc(k.nama)+' <span class="persen">'+persenKat(k.id)+'%</span> <span class="status '+st.kelas+'">'+st.teks+'</span>'
+      +(terbawaKat(k.id)!==0?' <span class="persen">terbawa '+rp(terbawaKat(k.id))+'</span>':"")+'</div>'
+      +'<div class="track"><div class="jalur"><i style="width:'+(maks?j/maks*100:0)+'%;background:#bbd8c2"></i></div><div class="nilai">jatah '+rp(j)+'</div></div>'
+      +'<div class="track"><div class="jalur"><i style="width:'+(maks?t/maks*100:0)+'%;background:'+(t>j?"#ef4444":"#166534")+'"></i></div><div class="nilai">terpakai '+rp(t)+'</div></div></div>';
+  }).join("");
+  var terbesar=KELOMPOK.slice().sort(function(a,b){return terpakaiKat(b.id)-terpakaiKat(a.id);})[0];
+  var persenTerpakai=jatahTotal()>0?Math.round(tt/jatahTotal()*1000)/10:0;
+  var luar=totalLuarBulan(),masuk=totalPemasukanBulan();
+  document.getElementById("ringkasanRekap").innerHTML=
+    "Dari jatah total <b>"+rp(jatahTotal())+"</b> (gaji <b>"+rp(gaji())+"</b>"
+    +(totalTerbawa()!==0?" + sisa terbawa <b>"+rp(totalTerbawa())+"</b>":"")
+    +"), yang sudah terpakai di kelompok <b>"+rp(tt)+"</b> ("+String(persenTerpakai).replace(".",",")+"%), "
+    +"sisa jatahnya <b>"+rp(jatahTotal()-tt)+"</b>. Kelompok paling besar terpakainya <b>"+esc(terbesar.nama)+"</b> sebesar <b>"+rp(terpakaiKat(terbesar.id))+"</b> "
+    +"dari jatah "+rp(jatahKat(terbesar.id))+". Tabungan masih utuh <b>"+rp(jatahKat("tabungan")-terpakaiKat("tabungan"))+"</b>. "
+    +"Pemasukan tercatat bulan ini <b>"+rp(masuk)+"</b>"
+    +(luar>0?", pengeluaran di luar kelompok <b>"+rp(luar)+"</b> (tidak mengurangi jatah)":"")
+    +". Saldo sekarang <b>"+rp(saldoSampaiBulanAktif())+"</b>, yang bisa dipakai <b>"+rp(bisaDipakai())+"</b> sesudah saldo minimal "+rp(dataBulan().minimal||0)+".";
+}
+
+/* ================= edit / hapus ================= */
+var editId=null, hapusSiap=false;
+function bukaEdit(id){
+  var x=cariTrx(id); if(!x) return;
+  editId=id; hapusSiap=false;
+  var masuk=x.jenis==="pemasukan";
+  document.getElementById("judulEdit").textContent=masuk?"Edit pemasukan":"Edit pengeluaran";
+  document.getElementById("subEdit").textContent=labelBulan(x.bulan)+" · ketuk Simpan perubahan sesudah diubah.";
+  document.getElementById("editNama").value=x.nama;
+  document.getElementById("editNominal").value=x.nominal;
+  document.getElementById("labelEditKategori").textContent=masuk?"Jenis pemasukan":"Kategori kelompok";
+  var pilihan=masuk?JENIS_MASUK.map(function(j){return {id:j,nama:j};})
+                   :KELOMPOK.concat([{id:"luar",nama:"Di luar kelompok"}]);
+  var nilaiSekarang=masuk?(x.sub||"Lainnya"):x.kat;
+  document.getElementById("editKategori").innerHTML=pilihan.map(function(p){
+    return '<option value="'+esc(p.id)+'"'+(p.id===nilaiSekarang?" selected":"")+'>'+esc(p.nama)+'</option>';
+  }).join("");
+  var tombolHapus=document.getElementById("tombolHapusTrx");
+  tombolHapus.textContent="🗑 Hapus transaksi ini";
+  tombolHapus.classList.remove("kuat");
+  document.getElementById("overlayEdit").classList.add("tampil");
+}
+function tutupEdit(){
+  document.getElementById("overlayEdit").classList.remove("tampil");
+  editId=null; hapusSiap=false;
+}
+document.getElementById("tombolBatalEdit").addEventListener("click", tutupEdit);
+document.getElementById("overlayEdit").addEventListener("click", function(e){ if(e.target===this) tutupEdit(); });
+document.getElementById("tombolSimpanEdit").addEventListener("click", function(){
+  var x=cariTrx(editId); if(!x){ tutupEdit(); return; }
+  var nama=document.getElementById("editNama").value.trim(),n=nominalDari("editNominal");
+  if(!nama){ toast("Namanya jangan kosong, bro."); return; }
+  if(!n){ toast("Nominalnya jangan kosong, bro."); return; }
+  x.nama=nama; x.nominal=n;
+  if(x.jenis==="pemasukan"){
+    x.sub=document.getElementById("editKategori").value;
+    if(x.sub==="Gaji"&&x.bulan===state.bulanAktif){ dataBulan().gaji=n; sinkronDraftAtur(); }
+  }else{
+    x.kat=document.getElementById("editKategori").value;
+  }
+  simpan(); tutupEdit(); gambarSemua();
+  if(layarAktif==="rincian") bukaRincian(rincianAktif);
+  toast("✅ Perubahan tersimpan: "+nama+" "+rp(n)+".");
+});
+document.getElementById("tombolHapusTrx").addEventListener("click", function(){
+  var x=cariTrx(editId); if(!x){ tutupEdit(); return; }
+  if(!hapusSiap){
+    hapusSiap=true;
+    this.textContent="Yakin hapus “"+x.nama+"” "+rp(x.nominal)+"? Ketuk sekali lagi";
+    this.classList.add("kuat");
+    return;
+  }
+  state.transaksi=state.transaksi.filter(function(y){ return y.id!==editId; });
+  simpan(); tutupEdit(); gambarSemua();
+  if(layarAktif==="rincian") bukaRincian(rincianAktif);
+  toast("🗑 Terhapus: "+x.nama+" "+rp(x.nominal)+". Angka sudah disesuaikan.");
+});
+
+/* ================= konfirmasi umum / reset ================= */
+var aksiKonfirmasi=null;
+function mintaKonfirmasi(judul,teks,aksi){
+  document.getElementById("judulKonfirmasiUmum").textContent=judul;
+  document.getElementById("teksKonfirmasiUmum").textContent=teks;
+  aksiKonfirmasi=aksi;
+  document.getElementById("overlayKonfirmasi").classList.add("tampil");
+}
+function tutupKonfirmasi(){
+  document.getElementById("overlayKonfirmasi").classList.remove("tampil");
+  aksiKonfirmasi=null;
+}
+document.getElementById("tombolBatalUmum").addEventListener("click", tutupKonfirmasi);
+document.getElementById("overlayKonfirmasi").addEventListener("click", function(e){ if(e.target===this) tutupKonfirmasi(); });
+document.getElementById("tombolYaUmum").addEventListener("click", function(){
+  var aksi=aksiKonfirmasi; tutupKonfirmasi();
+  if(aksi) aksi();
+});
+function kosongkanKeMulai(){
+  state=dataKosong(); simpan();
+  filterAktif="semua"; document.getElementById("cariRiwayat").value="";
+  tampilMulaiAtauApp();
+}
+document.getElementById("tombolResetAwal").addEventListener("click", function(){
+  mintaKonfirmasi("Kembali ke layar mulai?",
+    "Semua bulan dan transaksi dihapus dan sistem kembali kosong seperti baru. Data lama hilang kecuali sudah diekspor JSON.",
+    function(){ kosongkanKeMulai(); toast("↩ Sistem kembali kosong. Isi bulan pertama buat mulai lagi."); });
+});
+document.getElementById("tombolKosongkan").addEventListener("click", function(){
+  mintaKonfirmasi("Kosongkan semua data?",
+    "Semua bulan dan transaksi dihapus dan sistem kembali kosong seperti baru. Data lama hilang kecuali sudah diekspor JSON.",
+    function(){ kosongkanKeMulai(); toast("🗑 Semua data dikosongkan."); });
+});
+
+/* ================= ekspor / impor ================= */
+function unduh(namaFile,isi,tipe){
+  var blob=new Blob([isi],{type:tipe});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url; a.download=namaFile;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); },2000);
+}
+function eksporJson(){
+  var isi=JSON.stringify({aplikasi:"Catatan Keuangan ro",versi:1,diekspor:new Date().toISOString(),
+    bulanAktif:state.bulanAktif,modeTerbawa:state.modeTerbawa,bulan:state.bulan,transaksi:state.transaksi},null,2);
+  unduh("Cadangan_Catatan_Keuangan.json",isi,"application/json");
+  toast("⬇ Cadangan JSON diunduh: "+state.transaksi.length+" transaksi, "+daftarBulan().length+" bulan. Simpan file-nya baik-baik.");
+}
+function selCsv(v){
+  v=String(v==null?"":v);
+  return /[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
+}
+function eksporCsv(semuaBulan){
+  var daftar=state.transaksi.filter(function(x){ return semuaBulan||x.bulan===state.bulanAktif; });
+  var baris=[["Bulan","Jenis","Nama","Kategori","Nominal (Rp)"].join(";")];
+  daftar.forEach(function(x){
+    baris.push([labelBulan(x.bulan),x.jenis==="pemasukan"?"Pemasukan":"Pengeluaran",x.nama,
+      x.jenis==="pemasukan"?(x.sub||"Pemasukan"):namaKategori(x.kat),x.nominal].map(selCsv).join(";"));
+  });
+  var nama=semuaBulan?"Catatan_Keuangan_Semua_Bulan.csv":"Catatan_Keuangan_"+state.bulanAktif+".csv";
+  unduh(nama,"\ufeff"+baris.join("\r\n"),"text/csv;charset=utf-8");
+  toast("⬇ CSV diunduh ("+daftar.length+" transaksi). File CSV ini bisa dibuka di Excel.");
+}
+document.getElementById("tombolEksporJson").addEventListener("click", eksporJson);
+document.getElementById("tombolJsonRekap").addEventListener("click", eksporJson);
+document.getElementById("tombolEksporCsv").addEventListener("click", function(){ eksporCsv(false); });
+document.getElementById("tombolCsvRekap").addEventListener("click", function(){ eksporCsv(false); });
+document.getElementById("tombolEksporCsvSemua").addEventListener("click", function(){ eksporCsv(true); });
+document.getElementById("tombolImporJson").addEventListener("click", function(){
+  document.getElementById("fileImporJson").click();
+});
+function hashSederhana(s){
+  var h=0; for(var i=0;i<s.length;i++){ h=((h<<5)-h+s.charCodeAt(i))|0; }
+  return Math.abs(h).toString(36);
+}
+document.getElementById("fileImporJson").addEventListener("change", function(){
+  var file=this.files&&this.files[0];
+  this.value="";
+  if(!file) return;
+  var pembaca=new FileReader();
+  pembaca.onload=function(){
+    try{
+      var data=JSON.parse(String(pembaca.result));
+      if(!data||typeof data!=="object"||!Array.isArray(data.transaksi)) throw new Error("bentuk");
+      var bulanMasuk=(data.bulan&&typeof data.bulan==="object")?data.bulan:{};
+      Object.keys(bulanMasuk).forEach(function(kunci){
+        if(/^\d{4}-\d{2}$/.test(kunci)&&!state.bulan[kunci]){
+          var b=bulanMasuk[kunci]||{};
+          state.bulan[kunci]={gaji:+b.gaji||0,minimal:(b.minimal==null?0:+b.minimal||0),
+            persen:(b.persen&&typeof b.persen==="object")?b.persen:persenAwal()};
+        }
+      });
+      var idAda={}; state.transaksi.forEach(function(x){ idAda[x.id]=true; });
+      var ditambah=0,dilewati=0;
+      data.transaksi.forEach(function(x,idx){
+        if(!x||typeof x!=="object"||!x.nama||!(+x.nominal>0)||!/^\d{4}-\d{2}$/.test(x.bulan||"")){ dilewati++; return; }
+        var id=x.id?String(x.id):"impor-"+hashSederhana([x.bulan,x.jenis,x.nama,x.nominal,x.kat,idx].join("|"));
+        if(idAda[id]){ dilewati++; return; }
+        if(!state.bulan[x.bulan]) state.bulan[x.bulan]=bulanBaruData(null);
+        state.transaksi.push({id:id,bulan:x.bulan,
+          jenis:x.jenis==="pemasukan"?"pemasukan":"pengeluaran",
+          nama:String(x.nama),nominal:Math.round(+x.nominal),
+          kat:x.jenis==="pemasukan"?"pemasukan":(katDari(x.kat)||x.kat==="luar"?x.kat:"pokok"),
+          sub:x.sub?String(x.sub):""});
+        idAda[id]=true; ditambah++;
+      });
+      if(data.modeTerbawa) state.modeTerbawa=data.modeTerbawa;
+      if(!state.sudahMulai && daftarBulan().length){ state.sudahMulai=true; state.bulanAktif=daftarBulan()[daftarBulan().length-1]; }
+      simpan(); sinkronDraftAtur(); gambarSemua();
+      var pesan="⬆ Impor selesai: "+ditambah+" transaksi baru masuk, "+dilewati+" dilewati (sudah ada/tidak valid), jadi tidak dobel.";
+      document.getElementById("hasilImpor").textContent=pesan;
+      toast(pesan);
+    }catch(e){
+      document.getElementById("hasilImpor").textContent="⚠️ File itu tidak bisa dibaca sebagai cadangan Catatan Keuangan. Pastikan file JSON hasil Ekspor JSON dari sistem ini.";
+      toast("⚠️ Impor gagal: file JSON tidak dikenali. Data sekarang tidak berubah.");
+    }
+  };
+  pembaca.onerror=function(){ toast("⚠️ File gagal dibaca. Data sekarang tidak berubah."); };
+  pembaca.readAsText(file);
+});
+
+/* ================= gambar semua + mulai ================= */
+function gambarSemua(){
+  if(!state.sudahMulai) return;
+  gambarBulanBar(); gambarBeranda(); gambarRiwayat(); gambarAtur(); gambarRekap();
+  gambarPratinjau(); gambarPratinjauMasuk();
+  var pilih=document.getElementById("pilihTerbawa");
+  if(pilih) pilih.value=state.modeTerbawa||"tabungan";
+}
+function tampilMulaiAtauApp(){
+  var mulai=!state.sudahMulai;
+  document.getElementById("layar-mulai").classList.toggle("aktif",mulai);
+  document.getElementById("navBawah").style.display=mulai?"none":"";
+  document.querySelector(".bulanbar").style.display=mulai?"none":"";
+  if(mulai){
+    ["beranda","rincian","tambah","riwayat","atur","rekap"].forEach(function(n){
+      document.getElementById("layar-"+n).classList.remove("aktif");
+    });
+    var skrg=new Date();
+    document.getElementById("mulaiBulan").value=skrg.getFullYear()+"-"+("0"+(skrg.getMonth()+1)).slice(-2);
+  }else{
+    sinkronDraftAtur(); gambarSemua(); keLayar("beranda");
+  }
+  window.scrollTo(0,0);
+}
+document.getElementById("tombolMulai").addEventListener("click", function(){
+  var kunci=document.getElementById("mulaiBulan").value;
+  var gajiAwal=nominalDari("mulaiGaji"), saldoAwal=nominalDari("mulaiSaldo"), minimalAwal=nominalDari("mulaiMinimal");
+  if(!/^\d{4}-\d{2}$/.test(kunci||"")){ toast("Pilih dulu bulan mulainya, bro."); return; }
+  if(!gajiAwal){ toast("Gaji bulan itu belum diisi, bro."); document.getElementById("mulaiGaji").focus(); return; }
+  var bulan={}; bulan[kunci]={gaji:gajiAwal,minimal:minimalAwal,persen:persenAwal()};
+  var trx=[];
+  if(saldoAwal>0) trx.push({id:idBaru(),bulan:kunci,jenis:"pemasukan",nama:"Saldo awal",nominal:saldoAwal,kat:"pemasukan",sub:"Saldo awal"});
+  trx.push({id:idBaru(),bulan:kunci,jenis:"pemasukan",nama:"Gaji "+labelBulan(kunci),nominal:gajiAwal,kat:"pemasukan",sub:"Gaji"});
+  state={versi:1,sudahMulai:true,modeTerbawa:state.modeTerbawa||"tabungan",bulanAktif:kunci,bulan:bulan,transaksi:trx};
+  simpan(); tampilMulaiAtauApp();
+  toast("✅ Mulai "+labelBulan(kunci)+": gaji "+rp(gajiAwal)+" tercatat, jatah kelompok siap. Persentase masih usulan, bisa diubah di Atur %.");
+});
+document.getElementById("pilihTerbawa").addEventListener("change", function(){
+  state.modeTerbawa=this.value; simpan(); gambarSemua();
+  toast("Sisa jatah terbawa: "+this.options[this.selectedIndex].text+". Jatah bulan ini sudah disesuaikan.");
+});
+
+/* ================= PWA: versi + cek update ================= */
+document.getElementById("badgeVersi").textContent="v"+APP_VERSION;
+document.getElementById("tombolCekUpdate").addEventListener("click", function(){
+  toast("Mengecek update…");
+  fetch("index.html?cek="+Date.now(),{cache:"no-store"}).then(function(r){ return r.text(); }).then(function(t){
+    var m=t.match(/APP_VERSION\s*=\s*"([^"]+)"/);
+    if(m&&m[1]!==APP_VERSION){
+      toast("Ada versi baru v"+m[1]+". Memuat ulang… data kamu tetap tersimpan di HP ini.");
+      if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){
+        navigator.serviceWorker.getRegistration().then(function(reg){ if(reg) reg.update(); });
+      }
+      setTimeout(function(){ location.reload(); },900);
+    }else{
+      toast("Sudah versi terbaru: v"+APP_VERSION+".");
+    }
+  }).catch(function(){ toast("Tidak bisa cek update, lagi offline. Versi sekarang v"+APP_VERSION+"."); });
+});
+if("serviceWorker" in navigator){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  });
+}
+
+gambarChipsKategori();
+gambarChipsJenisMasuk();
+tampilMulaiAtauApp();
+</script>
+</body>
+</html>
