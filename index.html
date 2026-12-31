@@ -139,33 +139,146 @@ nav button.tambah .ikon{display:inline-flex;align-items:center;justify-content:c
 .toast.tampil{opacity:1;transform:translateX(-50%) translateY(0)}
 .kosong{text-align:center;color:var(--redup);font-size:14px;padding:22px 10px;line-height:1.6}
 .reimburse{border-style:dashed}
+.chip-kat.menunggu{background:var(--kuningbg);color:var(--kuning)}
+.chip-kat.cair{background:var(--muda);color:var(--hijau2)}
+.item-cair{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--garis)}
+.item-cair:last-child{border-bottom:none}
+.item-cair .isi{flex:1;min-width:0}
+.item-cair .nm{font-size:15px;font-weight:650;line-height:1.35;word-break:break-word}
+.item-cair .kt{font-size:12px;color:var(--redup);margin-top:2px}
+.tombol-cair{flex:0 0 auto;border:none;border-radius:12px;padding:11px 13px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;background:var(--hijau2);color:#fff}
+.tombol-cair:active{transform:scale(.97)}
 .overlay{position:fixed;inset:0;background:rgba(10,30,16,.55);display:none;align-items:flex-end;justify-content:center;z-index:30}
 .overlay.tampil{display:flex}
 .lembar{background:var(--card);width:100%;max-width:430px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
 .lembar h3{font-size:18px;margin-bottom:4px}
 .lembar p{font-size:14px;line-height:1.55;color:var(--redup)}
 input[type=file].sembunyi{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+/* ikon SVG: warna mengikuti tema (currentColor) */
+.ikon-svg{width:20px;height:20px;flex:0 0 auto;display:inline-block;vertical-align:-4px}
+.ikon-kecil{width:15px;height:15px;vertical-align:-2px}
+.ikon-kat{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:13px;background:var(--lembut);color:var(--hijau2);flex:0 0 42px}
+.ikon-kat .ikon-svg{width:23px;height:23px}
+.ikon-kat.masuk{background:var(--muda)}
+.ikon-kat.luar{background:var(--kuningbg);color:var(--kuning)}
+.kepala-k{display:flex;align-items:center;gap:11px;min-width:0}
+.kepala-k .nama-k{overflow-wrap:anywhere}
+.label .ikon-svg,.judul .ikon-svg{color:var(--hijau2)}
+.judul .ikon-svg{width:21px;height:21px}
+header h1 .ikon-svg{width:27px;height:27px;vertical-align:-4px}
+.chip{display:inline-flex;align-items:center;gap:6px}
+.chip .ikon-svg{width:16px;height:16px}
+.chip.pilih .ikon-svg{color:#fff}
+.tombol{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.tombol .ikon-svg{width:19px;height:19px}
+.tabjenis button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+nav button .ikon{display:flex;align-items:center;justify-content:center}
+nav button .ikon .ikon-svg{width:23px;height:23px}
+nav button.tambah .ikon{display:inline-flex}
+nav button.tambah .ikon .ikon-svg{width:26px;height:26px}
+.trx .ikon-kat{width:38px;height:38px;border-radius:12px;flex-basis:38px}
+.trx .ikon-kat .ikon-svg{width:21px;height:21px}
+.trx .isi-trx{flex:1;min-width:0}
+.legenda .ikon-svg{width:16px;height:16px}
+.grafik-baris .nm{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.grafik-baris .nm .ikon-svg{color:var(--hijau2)}
+.atur .atas b{display:inline-flex;align-items:center;gap:8px}
+.atur .atas .ikon-svg{color:var(--hijau2)}
+.rekap-ikon{color:var(--hijau2);margin-bottom:2px}
+.rekap-ikon .ikon-svg{width:22px;height:22px}
+#tombolCekUpdate .ikon-svg{width:13px;height:13px;vertical-align:-2px}
+
+/* ===== poles tampilan v1.2.0 (CSS saja, logika/data tidak berubah) ===== */
+:root{--kepala:#14532d;--kepala2:#0f4023}
+body{overflow-x:hidden}
+.app{overflow-x:clip}
+header{position:relative;overflow:hidden;background:linear-gradient(140deg,var(--kepala2),var(--kepala) 55%,var(--kepala3,#166534));border-radius:0 0 26px 26px;box-shadow:0 10px 26px var(--bayangan)}
+header::before,header::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.09);pointer-events:none}
+header::before{width:190px;height:190px;right:-70px;top:-90px}
+header::after{width:120px;height:120px;right:36px;bottom:-78px;background:rgba(255,255,255,.06)}
+header>*{position:relative;z-index:1}
+header h1{letter-spacing:-.01em}
+.bulanbar{backdrop-filter:blur(4px);background:rgba(255,255,255,.16)}
+.bulanbar .panah{color:var(--kepala);transition:transform .15s}
+.bulanbar .panah:active{transform:scale(.93)}
+.bulanbar .baru{display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.bulanbar .baru .ikon-svg{width:16px;height:16px}
+.kartu{border-radius:20px;box-shadow:0 4px 16px var(--bayangan)}
+.kartu-saldo{position:relative;overflow:hidden;background:linear-gradient(150deg,var(--lembut2),var(--card) 62%);border-color:var(--garis-aksen)}
+.kartu-saldo::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-64px;top:-72px;background:var(--muda);opacity:.55;pointer-events:none}
+.kartu-saldo>*{position:relative;z-index:1}
+.kartu-saldo .besar{font-size:36px;letter-spacing:-.02em}
+.kartu-jatah{background:linear-gradient(180deg,var(--card),var(--lembut2) 130%)}
+.cincin{filter:drop-shadow(0 6px 12px var(--bayangan))}
+.judul{letter-spacing:-.01em}
+.catatan{border-radius:16px;background:linear-gradient(150deg,var(--lembut2),var(--lembut))}
+.kelompok{border-radius:20px;transition:transform .15s,box-shadow .15s,border-color .15s}
+.kelompok:hover{border-color:var(--garis-aksen);box-shadow:0 8px 22px var(--bayangan)}
+.kelompok:active{transform:scale(.985)}
+.ikon-kat{background:linear-gradient(150deg,var(--muda),var(--lembut));box-shadow:inset 0 0 0 1px var(--garis-aksen)}
+.ikon-kat.luar{background:linear-gradient(150deg,var(--kuningbg),var(--lembut))}
+.sisa-k{font-size:18px}
+.bar{height:11px}
+.bar i{background:linear-gradient(90deg,var(--hijau2),var(--hijau3));transition:width .55s ease}
+.bar i.hampir{background:linear-gradient(90deg,#d97706,#f59e0b)}
+.bar i.jebol{background:linear-gradient(90deg,#dc2626,#ef4444)}
+.status{box-shadow:inset 0 0 0 1px var(--garis-aksen)}
+.trx{transition:background .15s;border-radius:14px;padding-left:6px;padding-right:6px}
+.trx:active{background:var(--lembut)}
+.chip{transition:transform .12s,background .15s,color .15s,border-color .15s}
+.chip:active{transform:scale(.96)}
+.chip.pilih{background:linear-gradient(140deg,var(--hijau2),var(--hijau));box-shadow:0 5px 14px var(--bayangan)}
+.tombol{transition:transform .13s,box-shadow .15s,filter .15s}
+.tombol:active{transform:scale(.98)}
+.tombol.utama{background:linear-gradient(140deg,var(--hijau2),var(--hijau));box-shadow:0 8px 20px var(--bayangan)}
+.tombol.utama:disabled{background:#a7bfae;box-shadow:none}
+.tabjenis button{transition:background .15s,color .15s}
+.tabjenis button.on{background:linear-gradient(140deg,var(--hijau2),var(--hijau));box-shadow:0 6px 16px var(--bayangan)}
+.langkah div{transition:background .2s,color .2s}
+.langkah div.on{background:linear-gradient(140deg,var(--hijau2),var(--hijau))}
+input[type=text],input[type=number],input[type=month],input[type=search],select{transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{box-shadow:0 0 0 4px var(--lembut)}
+.pratinjau{background:linear-gradient(160deg,var(--lembut2),var(--lembut));border-radius:18px}
+.kosong{background:var(--lembut2);border:1.5px dashed var(--garis-aksen);border-radius:16px}
+.dua .kartu{position:relative;overflow:hidden}
+.dua .kartu::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--hijau3),var(--hijau2))}
+.track .jalur{height:14px;border-radius:8px}
+.track .jalur i{border-radius:8px;background-image:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0));transition:width .55s ease}
+.tema-swatch{transition:transform .15s}
+.tema-swatch:active{transform:scale(.94)}
+nav{background:var(--card);box-shadow:0 -8px 26px var(--bayangan);border-radius:20px 20px 0 0}
+@supports (backdrop-filter:blur(8px)){nav{background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px)}}
+nav button{transition:color .15s,background .15s,transform .12s}
+nav button:active{transform:scale(.94)}
+nav button.on{background:var(--lembut);box-shadow:inset 0 0 0 1px var(--garis-aksen)}
+nav button.tambah .ikon{background:linear-gradient(145deg,var(--hijau3),var(--hijau2));box-shadow:0 8px 20px var(--bayangan),0 0 0 5px var(--card)}
+section.layar.aktif{animation:layarMasuk .32s ease both}
+@keyframes layarMasuk{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  section.layar.aktif{animation:none}
+  .bar i,.track .jalur i{transition:none}
+}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
   <span class="badge">TERSIMPAN DI HP INI • BISA OFFLINE</span>
-  <span class="badge" id="badgeVersi" style="background:#fff;color:#14532d;margin-left:6px">v1.1.0</span>
-  <button id="tombolCekUpdate" style="margin-left:6px;border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;font-weight:800;font-size:11px;padding:4px 10px;border-radius:999px;cursor:pointer;font-family:inherit">Cek Update</button>
-  <h1>💰 Catatan Keuangan</h1>
+  <span class="badge" id="badgeVersi" style="background:#fff;color:#14532d;margin-left:6px">v1.3.0</span>
+  <button id="tombolCekUpdate" style="margin-left:6px;border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;font-weight:800;font-size:11px;padding:4px 10px;border-radius:999px;cursor:pointer;font-family:inherit"><span data-ikon="segar"></span> Cek Update</button>
+  <h1><span data-ikon="dompet"></span> Catatan Keuangan</h1>
   <p>Catat pengeluaran per kelompok jatah gaji. Data tersimpan di perangkat ini saja, tidak dikirim ke mana-mana.</p>
   <div class="bulanbar">
     <button class="panah" id="bulanSebelum" aria-label="Bulan sebelumnya">‹</button>
     <div class="namabulan" id="namaBulanAktif">—</div>
     <button class="panah" id="bulanSesudah" aria-label="Bulan berikutnya">›</button>
-    <button class="baru" id="tombolBulanBaru">+ Bulan baru</button>
+    <button class="baru" id="tombolBulanBaru"><span data-ikon="kalender"></span> Bulan baru</button>
   </div>
 </header>
 
 <main>
 <section class="layar" id="layar-mulai">
-  <div class="judul" style="margin-top:2px">Mulai catat keuangan</div>
+  <div class="judul" style="margin-top:2px"><span data-ikon="dompet"></span> Mulai catat keuangan</div>
   <div class="catatan">Sistem ini mulai kosong. Isi bulan pertama, gaji, saldo awal kalau ada, dan saldo minimal yang jangan disentuh. Persentase kelompok memakai usulan 40/15/15/10/10/10, <b>belum dikunci</b>, bisa diubah nanti di Atur %.</div>
   <div class="kartu">
     <label class="isian" for="mulaiBulan">Bulan mulai</label>
@@ -177,21 +290,21 @@ input[type=file].sembunyi{position:absolute;width:1px;height:1px;opacity:0;overf
     <label class="isian" for="mulaiMinimal">Saldo minimal yang jangan disentuh (Rp, boleh 0)</label>
     <input type="number" id="mulaiMinimal" inputmode="numeric" min="0" placeholder="0">
     <div class="kecil" style="margin:12px 0">Gaji yang diisi di sini langsung dicatat sebagai pemasukan bulan itu. Sisa jatah kelompok bisa terbawa ke bulan berikutnya — aturannya dipilih di Atur %.</div>
-    <button class="tombol utama" id="tombolMulai">Mulai pakai</button>
+    <button class="tombol utama" id="tombolMulai"><span data-ikon="cek"></span> Mulai pakai</button>
   </div>
 </section>
 
 <!-- ============ 1. BERANDA ============ -->
 <section class="layar aktif" id="layar-beranda">
-  <div class="kartu">
-    <div class="label">Bisa dipakai sekarang</div>
+  <div class="kartu kartu-saldo">
+    <div class="label"><span data-ikon="dompet"></span> Bisa dipakai sekarang</div>
     <div class="besar" id="bisaDipakai">Rp0</div>
     <div class="kecil">Saldo <b id="saldo">Rp0</b> dikurangi saldo minimal <b id="minimalTampil">Rp0</b> yang jangan disentuh.</div>
     <div class="kecil" id="catatanGajiBulan" style="margin-top:6px"></div>
   </div>
 
-  <div class="kartu">
-    <div class="label" style="margin-bottom:12px" id="labelJatahGaji">Jatah gaji — Rp0</div>
+  <div class="kartu kartu-jatah">
+    <div class="label" style="margin-bottom:12px"><span data-ikon="lingkaran"></span> <span id="labelJatahGaji">Jatah gaji — Rp0</span></div>
     <div class="cincinwrap">
       <div class="cincin">
         <svg width="132" height="132" viewBox="0 0 132 132" id="cincinSvg"></svg>
@@ -202,33 +315,33 @@ input[type=file].sembunyi{position:absolute;width:1px;height:1px;opacity:0;overf
     <div class="kecil" style="margin-top:12px">Terpakai <b id="totalTerpakai">Rp0</b> dari jatah <b id="jatahTotalTampil">Rp0</b>. Persentase kelompok masih usulan, belum dikunci — bisa diubah di Atur %.</div>
   </div>
 
-  <div class="judul">Kelompok pengeluaran</div>
+  <div class="judul"><span data-ikon="kategori"></span> Kelompok pengeluaran</div>
   <div class="catatan">Ketuk satu kelompok buat lihat isinya. Bar hijau = sisa jatahnya. Status: <b>Aman</b> di bawah 70% terpakai, <b>Hampir habis</b> 70–100%, <b>Jebol</b> lewat jatah.</div>
   <div id="daftarKelompok"></div>
 
   <div class="kartu reimburse" id="kartuLuarKelompok">
-    <div class="label">Di luar kelompok</div>
+    <div class="label"><span data-ikon="reimburse"></span> Di luar kelompok</div>
     <div id="isiLuarKelompok"></div>
-    <div class="kecil">Pengeluaran di luar kelompok (mis. reimburse) tidak mengurangi jatah kelompok mana pun. Ketuk transaksinya buat edit/hapus.</div>
+    <div class="kecil">Reimburse dan pengeluaran di luar kelompok tidak mengurangi jatah kelompok mana pun. Reimburse yang <b>Menunggu cair</b> nanti muncul di <b>Tambah → Pemasukan</b> buat dicatat cairnya, tidak perlu ketik manual. Ketuk transaksinya buat edit/hapus.</div>
   </div>
 </section>
 
 <!-- ============ 2. RINCIAN KELOMPOK ============ -->
 <section class="layar" id="layar-rincian">
-  <button class="tombol kembali" id="balikBeranda">← Balik ke Beranda</button>
+  <button class="tombol kembali" id="balikBeranda"><span data-ikon="kembali"></span> Balik ke Beranda</button>
   <div class="kartu" id="rincianKepala"></div>
-  <div class="judul">Isi transaksi</div>
+  <div class="judul"><span data-ikon="riwayat"></span> Isi transaksi</div>
   <div class="catatan">Ketuk satu transaksi buat edit atau hapus.</div>
   <div class="kartu" id="rincianIsi"></div>
-  <button class="tombol utama" id="tombolTambahDiKelompok">+ Tambah pengeluaran di kelompok ini</button>
+  <button class="tombol utama" id="tombolTambahDiKelompok"><span data-ikon="tambah"></span> Tambah pengeluaran di kelompok ini</button>
 </section>
 
 <!-- ============ 3. TAMBAH ============ -->
 <section class="layar" id="layar-tambah">
   <div class="judul" style="margin-top:2px" id="judulTambah">Tambah pengeluaran</div>
   <div class="tabjenis">
-    <button id="tabPengeluaran" class="on">− Pengeluaran</button>
-    <button id="tabPemasukan">+ Pemasukan</button>
+    <button id="tabPengeluaran" class="on"><span data-ikon="pengeluaran"></span> Pengeluaran</button>
+    <button id="tabPemasukan"><span data-ikon="pemasukan"></span> Pemasukan</button>
   </div>
 
   <div id="formPengeluaran">
@@ -248,7 +361,7 @@ input[type=file].sembunyi{position:absolute;width:1px;height:1px;opacity:0;overf
       <div class="pratinjau" id="pratinjau"></div>
       <button class="tombol utama" id="tombolCekKategori">Cek kategori dulu →</button>
       <div class="konfirmasi" id="kotakKonfirmasi">
-        <h3>✋ Sebentar, cek dulu bro</h3>
+        <h3><span data-ikon="cek"></span> Sebentar, cek dulu bro</h3>
         <p id="teksKonfirmasi"></p>
         <div class="duatombol">
           <button class="tombol kedua" id="tombolGantiKategori">Ganti kategori</button>
@@ -260,6 +373,11 @@ input[type=file].sembunyi{position:absolute;width:1px;height:1px;opacity:0;overf
   </div>
 
   <div id="formPemasukan" style="display:none">
+    <div class="kartu reimburse" id="kartuMenungguCair">
+      <div class="label"><span data-ikon="reimburse"></span> Reimburse menunggu cair</div>
+      <div id="daftarMenungguCair"></div>
+      <div class="kecil">Ketuk <b>Sudah cair</b> pada yang uangnya sudah masuk. Pemasukan pasangannya otomatis tercatat sebesar jumlah yang sama di bulan yang sedang dibuka, statusnya jadi <b>Sudah cair</b>. Salah ketuk? Buka transaksinya di Riwayat, lalu <b>Batalkan cair</b>.</div>
+    </div>
     <div class="kartu">
       <label class="isian" for="inMasukNama">Pemasukan dari apa?</label>
       <input type="text" id="inMasukNama" placeholder="Contoh: Gaji Januari" autocomplete="off">
@@ -270,7 +388,7 @@ input[type=file].sembunyi{position:absolute;width:1px;height:1px;opacity:0;overf
       <div class="pratinjau" id="pratinjauMasuk"></div>
       <button class="tombol utama" id="tombolCekMasuk">Cek dulu →</button>
       <div class="konfirmasi" id="kotakKonfirmasiMasuk">
-        <h3>✋ Sebentar, cek dulu bro</h3>
+        <h3><span data-ikon="cek"></span> Sebentar, cek dulu bro</h3>
         <p id="teksKonfirmasiMasuk"></p>
         <div class="duatombol">
           <button class="tombol kedua" id="tombolBatalMasuk">Ubah lagi</button>
@@ -286,7 +404,7 @@ input[type=file].sembunyi{position:absolute;width:1px;height:1px;opacity:0;overf
 <section class="layar" id="layar-riwayat">
   <div class="judul" style="margin-top:2px" id="judulRiwayat">Riwayat transaksi</div>
   <div class="cariwrap">
-    <input type="search" id="cariRiwayat" placeholder="🔎 Cari nama transaksi…" autocomplete="off" aria-label="Cari nama transaksi">
+    <input type="search" id="cariRiwayat" placeholder="Cari nama transaksi…" autocomplete="off" aria-label="Cari nama transaksi">
   </div>
   <div class="filter" id="filterRiwayat"></div>
   <div class="kartu">
@@ -298,7 +416,7 @@ input[type=file].sembunyi{position:absolute;width:1px;height:1px;opacity:0;overf
 
 <!-- ============ 5. PENGATURAN PERSENTASE + DATA ============ -->
 <section class="layar" id="layar-atur">
-  <div class="judul" style="margin-top:2px">Atur persentase gaji</div>
+  <div class="judul" style="margin-top:2px"><span data-ikon="atur"></span> Atur persentase gaji</div>
   <div class="catatan" id="catatanAtur">Gaji bulan ini dibagi ke 6 kelompok. Geser slider atau ketik angkanya — jatahnya langsung ikut berubah. Label persentase ini masih <b>usulan, belum dikunci</b>.</div>
   <div class="kartu">
     <label class="isian" for="inGajiAtur">Gaji bulan ini (Rp)</label>
@@ -313,7 +431,7 @@ input[type=file].sembunyi{position:absolute;width:1px;height:1px;opacity:0;overf
     <button class="tombol kedua" id="tombolResetPersen" style="margin-top:10px">Balik ke usulan awal (40/15/15/10/10/10)</button>
   </div>
 
-  <div class="judul">Sisa jatah terbawa</div>
+  <div class="judul"><span data-ikon="terbawa"></span> Sisa jatah terbawa</div>
   <div class="kartu">
     <label class="isian" for="pilihTerbawa">Kalau masuk bulan baru, sisa jatah kelompok diapakan?</label>
     <select id="pilihTerbawa">
@@ -324,7 +442,7 @@ input[type=file].sembunyi{position:absolute;width:1px;height:1px;opacity:0;overf
     <div class="kecil" style="margin-top:8px">Terbawa artinya sisa jatah bulan lalu menambah jatah kelompok yang sama di bulan baru. Kalau bulan lalu jebol, jatah bulan baru berkurang sebesar jebolnya. Saldo uang tetap terbawa seperti semula, ini hanya soal jatah, bukan uang dobel.</div>
   </div>
 
-  <div class="judul">Pengaturan tampilan</div>
+  <div class="judul"><span data-ikon="tema"></span> Pengaturan tampilan</div>
   <div class="kartu">
     <label class="isian" style="margin-top:2px">Warna tema</label>
     <div class="tema-pilih" id="pilihWarnaTema"></div>
@@ -339,9 +457,9 @@ input[type=file].sembunyi{position:absolute;width:1px;height:1px;opacity:0;overf
     <div class="kecil" style="margin-top:8px">Tema langsung berubah dan tersimpan di perangkat ini saja. Data keuangan tidak ikut berubah.</div>
   </div>
 
-  <div class="judul">Bulan &amp; data</div>
+  <div class="judul"><span data-ikon="kalender"></span> Bulan &amp; data</div>
   <div class="kartu tumpuk">
-    <button class="tombol kedua" id="tombolBulanBaru2">+ Mulai bulan baru (bulan berikutnya)</button>
+    <button class="tombol kedua" id="tombolBulanBaru2"><span data-ikon="kalender"></span> Mulai bulan baru (bulan berikutnya)</button>
     <div>
       <label class="isian" for="inBulanTambah">Atau tambah bulan tertentu</label>
       <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:10px">
@@ -352,13 +470,13 @@ input[type=file].sembunyi{position:absolute;width:1px;height:1px;opacity:0;overf
     </div>
   </div>
 
-  <div class="judul">Cadangan &amp; ekspor</div>
+  <div class="judul"><span data-ikon="cadangan"></span> Cadangan &amp; ekspor</div>
   <div class="kartu">
     <div class="datagrid">
-      <button class="tombol utama" id="tombolEksporJson">⬇ Ekspor JSON</button>
-      <button class="tombol kedua" id="tombolImporJson">⬆ Impor JSON</button>
-      <button class="tombol kedua" id="tombolEksporCsv">⬇ Ekspor CSV</button>
-      <button class="tombol kedua" id="tombolEksporCsvSemua">⬇ CSV semua bulan</button>
+      <button class="tombol utama" id="tombolEksporJson"><span data-ikon="ekspor"></span> Ekspor JSON</button>
+      <button class="tombol kedua" id="tombolImporJson"><span data-ikon="impor"></span> Impor JSON</button>
+      <button class="tombol kedua" id="tombolEksporCsv"><span data-ikon="ekspor"></span> Ekspor CSV</button>
+      <button class="tombol kedua" id="tombolEksporCsvSemua"><span data-ikon="ekspor"></span> CSV semua bulan</button>
     </div>
     <input type="file" id="fileImporJson" class="sembunyi" accept=".json,application/json">
     <div class="kecil" style="margin-top:12px;line-height:1.6">
@@ -368,10 +486,10 @@ input[type=file].sembunyi{position:absolute;width:1px;height:1px;opacity:0;overf
     <div class="kecil" id="hasilImpor" style="margin-top:8px;font-weight:700;color:var(--hijau)"></div>
   </div>
 
-  <div class="judul">Reset</div>
+  <div class="judul"><span data-ikon="reset"></span> Reset</div>
   <div class="kartu tumpuk">
-    <button class="tombol kedua" id="tombolResetAwal">↩ Kembali ke layar mulai (kosong)</button>
-    <button class="tombol bahaya" id="tombolKosongkan">🗑 Kosongkan semua data</button>
+    <button class="tombol kedua" id="tombolResetAwal"><span data-ikon="reset"></span> Kembali ke layar mulai (kosong)</button>
+    <button class="tombol bahaya" id="tombolKosongkan"><span data-ikon="hapus"></span> Kosongkan semua data</button>
     <div class="kecil">Dua-duanya minta konfirmasi dulu. Sesudah reset/kosong, data lama tidak bisa dikembalikan kecuali dari cadangan JSON yang pernah kamu ekspor.</div>
   </div>
 </section>
@@ -380,12 +498,12 @@ input[type=file].sembunyi{position:absolute;width:1px;height:1px;opacity:0;overf
 <section class="layar" id="layar-rekap">
   <div class="judul" style="margin-top:2px" id="judulRekap">Rekap</div>
   <div class="dua">
-    <div class="kartu"><div class="label">Gaji</div><div class="sedang" id="rekapGaji" style="margin-top:4px">Rp0</div></div>
-    <div class="kartu"><div class="label">Terpakai</div><div class="sedang" id="rekapTerpakai" style="margin-top:4px">Rp0</div></div>
-    <div class="kartu"><div class="label">Sisa jatah</div><div class="sedang" id="rekapSisa" style="margin-top:4px">Rp0</div></div>
-    <div class="kartu"><div class="label">Bisa dipakai</div><div class="sedang" id="rekapBisa" style="margin-top:4px">Rp0</div></div>
+    <div class="kartu"><div class="rekap-ikon"><span data-ikon="gaji"></span></div><div class="label">Gaji</div><div class="sedang" id="rekapGaji" style="margin-top:4px">Rp0</div></div>
+    <div class="kartu"><div class="rekap-ikon"><span data-ikon="pengeluaran"></span></div><div class="label">Terpakai</div><div class="sedang" id="rekapTerpakai" style="margin-top:4px">Rp0</div></div>
+    <div class="kartu"><div class="rekap-ikon"><span data-ikon="tabungan"></span></div><div class="label">Sisa jatah</div><div class="sedang" id="rekapSisa" style="margin-top:4px">Rp0</div></div>
+    <div class="kartu"><div class="rekap-ikon"><span data-ikon="dompet"></span></div><div class="label">Bisa dipakai</div><div class="sedang" id="rekapBisa" style="margin-top:4px">Rp0</div></div>
   </div>
-  <div class="judul">Jatah vs terpakai per kelompok</div>
+  <div class="judul"><span data-ikon="rekap"></span> Jatah vs terpakai per kelompok</div>
   <div class="kartu">
     <div class="kunci">
       <span><i class="titik" style="background:#bbd8c2"></i> Jatah</span>
@@ -399,18 +517,18 @@ input[type=file].sembunyi{position:absolute;width:1px;height:1px;opacity:0;overf
     <div class="kecil" id="ringkasanRekap" style="font-size:14px;color:var(--teks)"></div>
   </div>
   <div class="datagrid" style="margin-bottom:14px">
-    <button class="tombol kedua" id="tombolCsvRekap">⬇ CSV bulan ini</button>
-    <button class="tombol kedua" id="tombolJsonRekap">⬇ Cadangan JSON</button>
+    <button class="tombol kedua" id="tombolCsvRekap"><span data-ikon="ekspor"></span> CSV bulan ini</button>
+    <button class="tombol kedua" id="tombolJsonRekap"><span data-ikon="cadangan"></span> Cadangan JSON</button>
   </div>
 </section>
 </main>
 
 <nav id="navBawah">
-  <button data-layar="beranda" class="on"><span class="ikon">🏠</span>Beranda</button>
-  <button data-layar="riwayat"><span class="ikon">🧾</span>Riwayat</button>
-  <button data-layar="tambah" class="tambah"><span class="ikon">+</span>Tambah</button>
-  <button data-layar="rekap"><span class="ikon">📊</span>Rekap</button>
-  <button data-layar="atur"><span class="ikon">⚙️</span>Atur %</button>
+  <button data-layar="beranda" class="on"><span class="ikon" data-ikon="beranda"></span>Beranda</button>
+  <button data-layar="riwayat"><span class="ikon" data-ikon="riwayat"></span>Riwayat</button>
+  <button data-layar="tambah" class="tambah"><span class="ikon" data-ikon="tambah"></span>Tambah</button>
+  <button data-layar="rekap"><span class="ikon" data-ikon="rekap"></span>Rekap</button>
+  <button data-layar="atur"><span class="ikon" data-ikon="atur"></span>Atur %</button>
 </nav>
 <div class="toast" id="toast"></div>
 
@@ -429,7 +547,8 @@ input[type=file].sembunyi{position:absolute;width:1px;height:1px;opacity:0;overf
       <button class="tombol kedua" id="tombolBatalEdit">Batal</button>
       <button class="tombol utama" id="tombolSimpanEdit">Simpan perubahan</button>
     </div>
-    <button class="tombol bahaya" id="tombolHapusTrx" style="margin-top:10px">🗑 Hapus transaksi ini</button>
+    <button class="tombol kedua" id="tombolBatalCair" style="margin-top:10px;display:none"><span data-ikon="reimburse"></span> Batalkan cair (kembali Menunggu cair)</button>
+    <button class="tombol bahaya" id="tombolHapusTrx" style="margin-top:10px"><span data-ikon="hapus"></span> Hapus transaksi ini</button>
   </div>
 </div>
 
@@ -449,7 +568,7 @@ input[type=file].sembunyi{position:absolute;width:1px;height:1px;opacity:0;overf
 <script>
 "use strict";
 /* ================= data dasar ================= */
-var APP_VERSION="1.1.0";
+var APP_VERSION="1.3.0";
 var KUNCI_SIMPAN = "catatanKeuanganPwa.v1";
 /* Pengaturan tampilan: pola sama Daily Activities (Tampilan Saya):
    Warna tema pastel + Warna custom (bebas), Mode Terang/Gelap,
@@ -471,6 +590,7 @@ function terapkanTema(){
   var t=temaEfektif(),gelap=modeGelapAktif(),r=document.documentElement.style;
   document.body.classList.toggle("gelap",gelap);
   r.setProperty("--hijau",gelap?campurWarna(t.accent,"#ffffff",.25):t.gelap);
+  r.setProperty("--kepala",t.gelap);r.setProperty("--kepala2",campurWarna(t.utama,"#000000",.25));r.setProperty("--kepala3",campurWarna(t.utama,"#000000",.05));
   r.setProperty("--hijau2",gelap?campurWarna(t.accent,"#ffffff",.1):t.utama);
   r.setProperty("--hijau3",t.terang);
   r.setProperty("--muda",gelap?campurWarna(t.gelap,"#000000",.25):t.accent2);
@@ -494,6 +614,53 @@ var KELOMPOK = [
   {id:"pribadi",  nama:"Pribadi & jajan",           warna:"#db2777"},
   {id:"keluarga", nama:"Keluarga & lain-lain",      warna:"#65a30d"}
 ];
+
+/* ikon SVG inline, stroke currentColor: warna mengikuti tema terpilih */
+var IKON={
+  pokok:'<path d="M4 9h16l-1.6 10.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8L4 9Z"/><path d="M8.5 9 12 3.5 15.5 9"/><path d="M9 13.5v3M12 13.5v3M15 13.5v3"/>',
+  cicilan:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M6.5 15h4"/>',
+  tabungan:'<path d="M5 11.5A6.5 6.5 0 0 1 11.5 5h1A6.5 6.5 0 0 1 19 11.5c0 2-1 3.6-2.4 4.7V19h-3.2v-1.6H9.6V19H6.4v-2.8C5.5 15.1 5 13.4 5 11.5Z"/><circle cx="15.8" cy="10.2" r=".6" fill="currentColor"/><path d="M8.5 5.2C9.8 3.6 12.2 3 14 3.8"/>',
+  transport:'<path d="M4.5 16.5 6 9.8A2 2 0 0 1 8 8.2h8a2 2 0 0 1 2 1.6l1.5 6.7"/><path d="M3.5 16.5h17V19h-2.6M3.5 19h2.6"/><circle cx="7.5" cy="19" r="1.7"/><circle cx="16.5" cy="19" r="1.7"/><path d="M8.5 12.5h7"/>',
+  pribadi:'<path d="M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9Z"/><path d="M16 10.5h1.6a2.9 2.9 0 0 1 0 5.8H16"/><path d="M8.5 5.5c0-1 .8-1.2.8-2.2M12 5.5c0-1 .8-1.2.8-2.2"/>',
+  keluarga:'<path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9.5h12V10"/><path d="M12 16.8s-2.6-1.7-2.6-3.4c0-.9.7-1.6 1.5-1.6.5 0 .9.2 1.1.6.2-.4.6-.6 1.1-.6.8 0 1.5.7 1.5 1.6 0 1.7-2.6 3.4-2.6 3.4Z"/>',
+  luar:'<path d="M4.5 9.5A8 8 0 0 1 18.6 6L20 4.6M19.5 14.5A8 8 0 0 1 5.4 18L4 19.4"/><path d="M20 8.5v-4h-4M4 15.5v4h4"/>',
+  reimburse:'<path d="M4.5 9.5A8 8 0 0 1 18.6 6L20 4.6M19.5 14.5A8 8 0 0 1 5.4 18L4 19.4"/><path d="M20 8.5v-4h-4M4 15.5v4h4"/>',
+  pemasukan:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v9M8.2 12.4 12 16.2l3.8-3.8"/>',
+  pengeluaran:'<circle cx="12" cy="12" r="8.5"/><path d="M12 17V8M8.2 11.6 12 7.8l3.8 3.8"/>',
+  dompet:'<path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11V3.8H6.5A3.5 3.5 0 0 0 3 7.3v9.2A3.5 3.5 0 0 0 6.5 20H19a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 19 8H6.5"/><circle cx="16.3" cy="13.8" r="1.1" fill="currentColor" stroke="none"/>',
+  gaji:'<rect x="3" y="8" width="18" height="11" rx="2.5"/><path d="M9 8V6.5A2.5 2.5 0 0 1 11.5 4h1A2.5 2.5 0 0 1 15 6.5V8"/><path d="M3 13h18"/>',
+  beranda:'<path d="M4 11 12 3.8 20 11"/><path d="M6 9.5V20h12V9.5"/><path d="M9.8 20v-5.5h4.4V20"/>',
+  riwayat:'<path d="M6 3.5h12V20l-2-1.4-2 1.4-2-1.4-2 1.4L8 18.6 6 20V3.5Z"/><path d="M9 8h6M9 11.5h6M9 15h4"/>',
+  tambah:'<path d="M12 5v14M5 12h14"/>',
+  rekap:'<path d="M4 4v15.5h16.5"/><path d="M8.5 16.5v-5M12.5 16.5v-8M16.5 16.5v-3.5"/>',
+  atur:'<path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/>',
+  ekspor:'<path d="M12 4v10.5M7.8 10.8 12 15l4.2-4.2"/><path d="M4.5 19.5h15"/>',
+  impor:'<path d="M12 14.5V4M7.8 8.2 12 4l4.2 4.2"/><path d="M4.5 19.5h15"/>',
+  cadangan:'<path d="M5 4.5h11L19.5 8v11.5h-14.5Z"/><path d="M15.5 4.5v4h4"/><path d="M12 11v5M9.8 13.8 12 16l2.2-2.2"/>',
+  hapus:'<path d="M4.5 6.5h15M9.5 6V4h5v2M6.5 6.5l.9 12.2A2 2 0 0 0 9.4 20.5h5.2a2 2 0 0 0 2-1.8l.9-12.2"/><path d="M10 10.5v6M14 10.5v6"/>',
+  reset:'<path d="M4.5 5.5v4.5H9"/><path d="M5.2 10a8 8 0 1 1-.7 5"/>',
+  kalender:'<rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/><path d="M12 13v4M10 15h4"/>',
+  tema:'<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-.8-.6-1.3-.6-2.1 0-1 .8-1.7 1.9-1.7h1.6a3.8 3.8 0 0 0 3.8-3.8c0-4.3-3.8-7.7-8.5-7.7Z"/><circle cx="7.8" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="11.5" cy="7.3" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="9.5" r="1.1" fill="currentColor" stroke="none"/>',
+  lingkaran:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6 3.5"/>',
+  kategori:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+  terbawa:'<path d="M4 8.5h12.5M13.5 5 17 8.5 13.5 12"/><path d="M20 15.5H7.5M10.5 12 7 15.5l3.5 3.5"/>',
+  kembali:'<path d="M15 5.5 8.5 12 15 18.5"/>',
+  segar:'<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.8 3.8v4h-4"/>',
+  cek:'<circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.4 2.6 2.6 5-5.4"/>',
+  semua:'<path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h15"/>',
+  lainnya:'<circle cx="5.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor" stroke="none"/>'
+};
+function ikon(nama){
+  return '<svg class="ikon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(IKON[nama]||IKON.lainnya)+'</svg>';
+}
+function ikonKat(id,kelas){
+  return '<span class="ikon-kat'+(kelas?" "+kelas:"")+'" aria-hidden="true">'+ikon(id)+'</span>';
+}
+function ikonJenisMasuk(j){
+  return j==="Gaji"?"gaji":(j==="Reimburse"?"reimburse":(j==="Saldo awal"?"dompet":"lainnya"));
+}
+document.querySelectorAll("[data-ikon]").forEach(function(el){ el.innerHTML=ikon(el.dataset.ikon); });
+
 var USULAN_AWAL = [40,15,15,10,10,10];
 var JENIS_MASUK = ["Gaji","Reimburse","Saldo awal","Lainnya"];
 var NAMA_BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
@@ -537,6 +704,7 @@ function rp(n){ n=Math.round(n); return (n<0?"−Rp":"Rp") + Math.abs(n).toStrin
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function katDari(id){ for(var i=0;i<KELOMPOK.length;i++) if(KELOMPOK[i].id===id) return KELOMPOK[i]; return null; }
 function namaKategori(id){
+  if(id==="reimburse") return "Reimburse";
   if(id==="luar") return "Di luar kelompok";
   if(id==="pemasukan") return "Pemasukan";
   var k=katDari(id); return k?k.nama:id;
@@ -590,7 +758,7 @@ function totalPemasukanBulan(){
   var t=0; trxBulan().forEach(function(x){ if(x.jenis==="pemasukan") t+=x.nominal; }); return t;
 }
 function totalLuarBulan(){
-  var t=0; trxBulan().forEach(function(x){ if(x.jenis==="pengeluaran"&&x.kat==="luar") t+=x.nominal; }); return t;
+  var t=0; trxBulan().forEach(function(x){ if(x.jenis==="pengeluaran"&&(x.kat==="luar"||x.kat==="reimburse")) t+=x.nominal; }); return t;
 }
 function saldoSampaiBulanAktif(){
   var t=0;
@@ -613,6 +781,61 @@ function idBaru(){
 function cariTrx(id){
   for(var i=0;i<state.transaksi.length;i++) if(state.transaksi[i].id===id) return state.transaksi[i];
   return null;
+}
+/* ===== reimburse: pengeluaran di luar jatah, cair jadi pemasukan pasangan ===== */
+function tanggalHariIni(){
+  var d=new Date();
+  return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+}
+function labelTanggal(x){
+  if(x.tanggal&&/^\d{4}-\d{2}-\d{2}$/.test(x.tanggal)){
+    var b=x.tanggal.split("-");
+    return parseInt(b[2],10)+" "+NAMA_BULAN[parseInt(b[1],10)-1]+" "+b[0];
+  }
+  return labelBulan(x.bulan);
+}
+function reimburseMenunggu(){
+  return state.transaksi.filter(function(x){
+    return x.jenis==="pengeluaran"&&x.kat==="reimburse"&&x.reimburseStatus!=="cair";
+  });
+}
+function totalMenungguCair(){
+  var t=0; reimburseMenunggu().forEach(function(x){ t+=x.nominal; }); return t;
+}
+function pasanganCair(x){
+  /* x pengeluaran reimburse -> pemasukan pasangannya; x pemasukan pasangan -> pengeluarannya */
+  if(!x) return null;
+  if(x.jenis==="pengeluaran"&&x.kat==="reimburse"){
+    if(x.cairId){ var p=cariTrx(x.cairId); if(p) return p; }
+    for(var i=0;i<state.transaksi.length;i++)
+      if(state.transaksi[i].reimburseDari===x.id) return state.transaksi[i];
+    return null;
+  }
+  if(x.jenis==="pemasukan"&&x.reimburseDari) return cariTrx(x.reimburseDari);
+  return null;
+}
+function cairkanReimburse(id){
+  var x=cariTrx(id);
+  if(!x||x.jenis!=="pengeluaran"||x.kat!=="reimburse") return false;
+  if(x.reimburseStatus==="cair"||pasanganCair(x)) return false; /* tidak dobel */
+  var masuk={id:idBaru(),bulan:state.bulanAktif,jenis:"pemasukan",
+    nama:"Reimburse cair: "+x.nama,nominal:x.nominal,kat:"pemasukan",sub:"Reimburse",
+    reimburseDari:x.id,tanggal:tanggalHariIni()};
+  state.transaksi.push(masuk);
+  x.reimburseStatus="cair"; x.cairId=masuk.id; x.cairTanggal=masuk.tanggal;
+  simpan(); gambarSemua();
+  return true;
+}
+function batalkanCair(id){
+  /* id boleh pengeluaran reimburse atau pemasukan pasangannya */
+  var x=cariTrx(id); if(!x) return false;
+  var keluar=x.jenis==="pengeluaran"?x:pasanganCair(x);
+  if(!keluar||keluar.kat!=="reimburse") return false;
+  var masuk=pasanganCair(keluar);
+  if(masuk) state.transaksi=state.transaksi.filter(function(y){ return y.id!==masuk.id; });
+  keluar.reimburseStatus="menunggu"; delete keluar.cairId; delete keluar.cairTanggal;
+  simpan(); gambarSemua();
+  return true;
 }
 function gajiTrxBulanAktif(){
   var hasil=null;
@@ -686,11 +909,19 @@ document.getElementById("tombolTambahBulanTertentu").addEventListener("click", f
 /* ================= baris transaksi ================= */
 function htmlTrx(x){
   var masuk=x.jenis==="pemasukan";
-  var chipKelas=masuk?"masuk":(x.kat==="luar"?"luar":"");
+  var chipKelas=masuk?"masuk":((x.kat==="luar"||x.kat==="reimburse")?"luar":"");
   var label=masuk?(x.sub||"Pemasukan"):namaKategori(x.kat);
+  if(!masuk&&x.kat==="reimburse"){
+    var cair=x.reimburseStatus==="cair";
+    label="Reimburse · "+(cair?"Sudah cair":"Menunggu cair");
+    chipKelas=cair?"cair":"menunggu";
+  }
+  if(masuk&&x.reimburseDari) label="Reimburse cair";
+  var ikonId=masuk?ikonJenisMasuk(x.sub||"Lainnya"):x.kat;
   return '<button type="button" class="trx" data-edit-id="'+esc(x.id)+'">'
-    +'<span style="min-width:0"><span class="nm" style="display:block">'+esc(x.nama)+'</span>'
-    +'<span class="kt" style="display:block"><span class="chip-kat '+chipKelas+'">'+esc(label)+'</span> '+esc(labelBulan(x.bulan))+'</span></span>'
+    +ikonKat(ikonId,chipKelas)
+    +'<span class="isi-trx"><span class="nm" style="display:block">'+esc(x.nama)+'</span>'
+    +'<span class="kt" style="display:block"><span class="chip-kat '+chipKelas+'">'+esc(label)+'</span> '+esc(labelTanggal(x))+'</span></span>'
     +'<span class="amt'+(masuk?" masuk":"")+'">'+(masuk?"+":"")+rp(x.nominal)+'</span></button>';
 }
 function pasangKlikEdit(wadah){
@@ -725,14 +956,14 @@ function gambarBeranda(){
   });
   document.getElementById("cincinSvg").innerHTML=svg;
   document.getElementById("legenda").innerHTML=KELOMPOK.map(function(k){
-    return '<div><span class="titik" style="background:'+k.warna+'"></span><span class="nm">'+esc(k.nama)+'</span><b>'+persenKat(k.id)+'%</b></div>';
+    return '<div><span style="color:'+k.warna+';display:inline-flex">'+ikon(k.id)+'</span><span class="nm">'+esc(k.nama)+'</span><b>'+persenKat(k.id)+'%</b></div>';
   }).join("");
 
   document.getElementById("daftarKelompok").innerHTML=KELOMPOK.map(function(k){
     var j=jatahKat(k.id),t=terpakaiKat(k.id),sisa=j-t,st=statusDari(t,j),tb=terbawaKat(k.id);
     var lebar=j>0?Math.max(0,Math.min(100,sisa/j*100)):0;
     return '<button class="kelompok" data-rincian="'+k.id+'">'
-      +'<span class="baris"><span><span class="nama-k">'+esc(k.nama)+'</span> <span class="persen">'+persenKat(k.id)+'%</span></span>'
+      +'<span class="baris"><span class="kepala-k">'+ikonKat(k.id)+'<span><span class="nama-k">'+esc(k.nama)+'</span> <span class="persen">'+persenKat(k.id)+'%</span></span></span>'
       +'<span class="status '+st.kelas+'">'+st.teks+'</span></span>'
       +'<span class="bar"><i class="'+st.kelas+'" style="width:'+lebar+'%"></i></span>'
       +(tb!==0?'<span class="baris"><span class="kecil">Terbawa dari bulan sebelumnya: <b>'+rp(tb)+'</b></span><span></span></span>':"")
@@ -743,13 +974,17 @@ function gambarBeranda(){
     el.addEventListener("click", function(){ bukaRincian(el.dataset.rincian); });
   });
 
-  var luar=trxBulan().filter(function(x){ return x.jenis==="pengeluaran"&&x.kat==="luar"; });
+  var luar=trxBulan().filter(function(x){ return x.jenis==="pengeluaran"&&(x.kat==="luar"||x.kat==="reimburse"); });
   var wadahLuar=document.getElementById("isiLuarKelompok");
+  var menunggu=reimburseMenunggu(), totalMenunggu=totalMenungguCair();
+  var ringkasMenunggu=menunggu.length
+    ? '<div class="baris" style="margin:8px 0"><span class="kecil">'+ikon("reimburse")+' Reimburse <b>Menunggu cair</b> ('+menunggu.length+', semua bulan)</span><b>'+rp(totalMenunggu)+'</b></div>'
+    : '<div class="kecil" style="margin:8px 0">Tidak ada reimburse yang menunggu cair.</div>';
   if(luar.length){
-    wadahLuar.innerHTML=luar.map(htmlTrx).join("");
+    wadahLuar.innerHTML=ringkasMenunggu+luar.map(htmlTrx).join("");
     pasangKlikEdit(wadahLuar);
   }else{
-    wadahLuar.innerHTML='<div class="kecil" style="margin:8px 0">Belum ada pengeluaran di luar kelompok bulan ini.</div>';
+    wadahLuar.innerHTML=ringkasMenunggu+'<div class="kecil" style="margin:8px 0">Belum ada reimburse / pengeluaran di luar kelompok bulan ini.</div>';
   }
 }
 
@@ -760,7 +995,7 @@ function bukaRincian(id){
   var k=katDari(id),j=jatahKat(id),t=terpakaiKat(id),sisa=j-t,st=statusDari(t,j);
   var lebar=j>0?Math.max(0,Math.min(100,sisa/j*100)):0;
   document.getElementById("rincianKepala").innerHTML=
-      '<div class="baris"><span class="nama-k" style="font-size:19px">'+esc(k.nama)+'</span><span class="status '+st.kelas+'">'+st.teks+'</span></div>'
+      '<div class="baris"><span class="kepala-k">'+ikonKat(k.id)+'<span class="nama-k" style="font-size:19px">'+esc(k.nama)+'</span></span><span class="status '+st.kelas+'">'+st.teks+'</span></div>'
     +'<div class="kecil">Jatah '+persenKat(id)+'% dari gaji '+rp(gaji())+' · '+esc(labelBulan(state.bulanAktif))+'</div>'
     +'<div class="bar"><i class="'+st.kelas+'" style="width:'+lebar+'%"></i></div>'
     +'<div class="baris"><span class="kecil">Jatah dari gaji bulan ini</span><b>'+rp(jatahDasarKat(id))+'</b></div>'
@@ -782,7 +1017,8 @@ function bukaRincian(id){
 /* ================= 3. tambah pengeluaran ================= */
 var kategoriPilih="pokok", kategoriManual=false;
 var KATA_KUNCI=[
-  {kat:"luar",kata:["reimburse","talangan","titipan"]},
+  {kat:"reimburse",kata:["reimburse","reimburs","ganti uang kantor","klaim kantor"]},
+  {kat:"luar",kata:["talangan","titipan"]},
   {kat:"transport",kata:["bensin","paket internet","internet","pulsa","kuota","ojek","parkir","tol","angkot","bengkel","oli","transport","grab","gojek","bahan bakar"]},
   {kat:"cicilan",kata:["cicil","paylater","tagihan","kredit","angsuran","listrik","token","bpjs","air pdam","pdam","pinjaman"]},
   {kat:"tabungan",kata:["tabung","nabung","investasi","deposito","emas","saham","reksadana"]},
@@ -798,9 +1034,9 @@ function usulKategori(nama){
   return null;
 }
 function gambarChipsKategori(){
-  var pilihan=KELOMPOK.concat([{id:"luar",nama:"Di luar kelompok"}]);
+  var pilihan=KELOMPOK.concat([{id:"reimburse",nama:"Reimburse"},{id:"luar",nama:"Di luar kelompok"}]);
   document.getElementById("chipsKategori").innerHTML=pilihan.map(function(k){
-    return '<button type="button" class="chip'+(k.id===kategoriPilih?" pilih":"")+'" data-kat="'+k.id+'">'+esc(k.nama)+'</button>';
+    return '<button type="button" class="chip'+(k.id===kategoriPilih?" pilih":"")+'" data-kat="'+k.id+'">'+ikon(k.id)+esc(k.nama)+'</button>';
   }).join("");
   document.querySelectorAll("#chipsKategori .chip").forEach(function(ch){
     ch.addEventListener("click", function(){ pilihKategori(ch.dataset.kat,true); });
@@ -816,9 +1052,20 @@ function nominalDari(id){
 }
 function gambarPratinjau(){
   var n=nominalDari("inNominal");
+  if(kategoriPilih==="reimburse"){
+    document.getElementById("pratinjau").innerHTML=
+        '<div class="label" style="margin-bottom:8px">'+ikon("reimburse")+' Pratinjau dampak — Reimburse</div>'
+      +'<div class="baris"><span>Pengeluaran ini</span><b>'+(n?rp(n):"—")+'</b></div>'
+      +'<div class="baris"><span>Jatah kelompok</span><b>Tidak berkurang</b></div>'
+      +'<div class="baris"><span>Status</span><span class="chip-kat menunggu">Menunggu cair</span></div>'
+      +'<div class="baris"><span>Saldo sesudahnya</span><b>'+rp(saldoSampaiBulanAktif()-n)+'</b></div>'
+      +'<div class="baris"><span>Bisa dipakai sesudahnya</span><b>'+rp(bisaDipakai()-n)+'</b></div>'
+      +'<div class="kecil" style="margin-top:8px">Nanti di <b>Tambah → Pemasukan</b> reimburse ini sudah ada di daftar menunggu cair, tinggal ketuk <b>Sudah cair</b>.</div>';
+    return;
+  }
   if(kategoriPilih==="luar"){
     document.getElementById("pratinjau").innerHTML=
-        '<div class="label" style="margin-bottom:8px">Pratinjau dampak — Di luar kelompok</div>'
+        '<div class="label" style="margin-bottom:8px">'+ikon("reimburse")+' Pratinjau dampak — Di luar kelompok</div>'
       +'<div class="baris"><span>Pengeluaran ini</span><b>'+(n?rp(n):"—")+'</b></div>'
       +'<div class="baris"><span>Jatah kelompok</span><b>Tidak berkurang</b></div>'
       +'<div class="baris"><span>Saldo sesudahnya</span><b>'+rp(saldoSampaiBulanAktif()-n)+'</b></div>'
@@ -828,7 +1075,7 @@ function gambarPratinjau(){
   var k=katDari(kategoriPilih),j=jatahKat(k.id),t=terpakaiKat(k.id);
   var sisaSesudah=j-t-n, st=statusDari(t+n,j);
   document.getElementById("pratinjau").innerHTML=
-      '<div class="label" style="margin-bottom:8px">Pratinjau dampak ke '+esc(k.nama)+'</div>'
+      '<div class="label" style="margin-bottom:8px">'+ikon(k.id)+' Pratinjau dampak ke '+esc(k.nama)+'</div>'
     +'<div class="baris"><span>Jatah kelompok</span><b>'+rp(j)+'</b></div>'
     +'<div class="baris"><span>Terpakai sekarang</span><b>'+rp(t)+'</b></div>'
     +'<div class="baris"><span>Pengeluaran ini</span><b>'+(n?rp(n):"—")+'</b></div>'
@@ -862,7 +1109,9 @@ document.getElementById("tombolCekKategori").addEventListener("click", function(
   if(!nama){ toast("Isi dulu buat apanya, bro."); document.getElementById("inNama").focus(); return; }
   if(!n){ toast("Nominalnya belum diisi, bro."); document.getElementById("inNominal").focus(); return; }
   var sisaTeks;
-  if(kategoriPilih==="luar"){
+  if(kategoriPilih==="reimburse"){
+    sisaTeks="Ini reimburse di luar jatah kelompok, statusnya <b>Menunggu cair</b>. Saldo sesudahnya jadi <b>"+rp(saldoSampaiBulanAktif()-n)+"</b>. Nanti cairnya dicatat dari daftar di Tambah → Pemasukan, tidak ketik manual.";
+  }else if(kategoriPilih==="luar"){
     sisaTeks="Ini di luar kelompok, jadi jatah kelompok tidak berkurang. Saldo sesudahnya jadi <b>"+rp(saldoSampaiBulanAktif()-n)+"</b>.";
   }else{
     var k=katDari(kategoriPilih),sisa=jatahKat(k.id)-terpakaiKat(k.id)-n;
@@ -884,7 +1133,9 @@ document.getElementById("tombolGantiKategori").addEventListener("click", functio
 document.getElementById("tombolSimpan").addEventListener("click", function(){
   var nama=document.getElementById("inNama").value.trim(),n=nominalDari("inNominal");
   if(!nama||!n) return;
-  state.transaksi.push({id:idBaru(),bulan:state.bulanAktif,jenis:"pengeluaran",nama:nama,nominal:n,kat:kategoriPilih,sub:""});
+  var trxBaru={id:idBaru(),bulan:state.bulanAktif,jenis:"pengeluaran",nama:nama,nominal:n,kat:kategoriPilih,sub:"",tanggal:tanggalHariIni()};
+  if(kategoriPilih==="reimburse") trxBaru.reimburseStatus="menunggu";
+  state.transaksi.push(trxBaru);
   simpan();
   document.getElementById("langkah2").classList.remove("on");
   document.getElementById("langkah3").classList.add("on");
@@ -897,7 +1148,7 @@ document.getElementById("tombolSimpan").addEventListener("click", function(){
   var tujuan=kategoriPilih;
   setTimeout(function(){
     sembunyiKonfirmasi();
-    if(tujuan==="luar") keLayar("beranda"); else bukaRincian(tujuan);
+    if(tujuan==="luar"||tujuan==="reimburse") keLayar("beranda"); else bukaRincian(tujuan);
   },650);
 });
 
@@ -909,13 +1160,13 @@ function tampilFormTambah(jenis){
   document.getElementById("formPemasukan").style.display=keluar?"none":"";
   document.getElementById("tabPengeluaran").classList.toggle("on",keluar);
   document.getElementById("tabPemasukan").classList.toggle("on",!keluar);
-  document.getElementById("judulTambah").textContent=keluar?"Tambah pengeluaran":"Tambah pemasukan";
+  document.getElementById("judulTambah").innerHTML=ikon(keluar?"pengeluaran":"pemasukan")+" "+(keluar?"Tambah pengeluaran":"Tambah pemasukan");
 }
 document.getElementById("tabPengeluaran").addEventListener("click", function(){ tampilFormTambah("pengeluaran"); });
 document.getElementById("tabPemasukan").addEventListener("click", function(){ tampilFormTambah("pemasukan"); });
 function gambarChipsJenisMasuk(){
   document.getElementById("chipsJenisMasuk").innerHTML=JENIS_MASUK.map(function(j){
-    return '<button type="button" class="chip'+(j===jenisMasukPilih?" pilih":"")+'" data-jenis="'+esc(j)+'">'+esc(j)+'</button>';
+    return '<button type="button" class="chip'+(j===jenisMasukPilih?" pilih":"")+'" data-jenis="'+esc(j)+'">'+ikon(ikonJenisMasuk(j))+esc(j)+'</button>';
   }).join("");
   document.querySelectorAll("#chipsJenisMasuk .chip").forEach(function(ch){
     ch.addEventListener("click", function(){
@@ -929,10 +1180,40 @@ function gambarChipsJenisMasuk(){
     });
   });
 }
+function gambarMenungguCair(){
+  var wadah=document.getElementById("daftarMenungguCair");
+  if(!wadah) return;
+  var daftar=reimburseMenunggu();
+  if(!daftar.length){
+    wadah.innerHTML='<div class="kecil" style="margin:8px 0">Belum ada reimburse yang menunggu cair. Catat dulu di Tambah → Pengeluaran, pilih kategori <b>Reimburse</b>.</div>';
+    return;
+  }
+  wadah.innerHTML=daftar.map(function(x){
+    return '<div class="item-cair">'+ikonKat("reimburse","luar")
+      +'<span class="isi"><span class="nm" style="display:block">'+esc(x.nama)+'</span>'
+      +'<span class="kt" style="display:block"><span class="chip-kat menunggu">Menunggu cair</span> '+esc(labelTanggal(x))+' · <b>'+rp(x.nominal)+'</b></span></span>'
+      +'<button type="button" class="tombol-cair" data-cair-id="'+esc(x.id)+'">Sudah cair</button></div>';
+  }).join("");
+  wadah.querySelectorAll("[data-cair-id]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var x=cariTrx(btn.dataset.cairId); if(!x) return;
+      mintaKonfirmasi("Reimburse ini sudah cair?",
+        "“"+x.nama+"” sebesar "+rp(x.nominal)+" akan dicatat sebagai pemasukan Reimburse cair di "+labelBulan(state.bulanAktif)+", saldo bertambah "+rp(x.nominal)+", dan statusnya jadi Sudah cair.",
+        function(){
+          if(cairkanReimburse(x.id)){
+            toast("✅ Reimburse cair tercatat: "+x.nama+" +"+rp(x.nominal)+". Saldo sekarang "+rp(saldoSampaiBulanAktif())+".");
+            keLayar("beranda");
+          }else{
+            toast("Reimburse itu sudah tercatat cair, jadi tidak dicatat dobel.");
+          }
+        });
+    });
+  });
+}
 function gambarPratinjauMasuk(){
   var n=nominalDari("inMasukNominal");
   document.getElementById("pratinjauMasuk").innerHTML=
-      '<div class="label" style="margin-bottom:8px">Pratinjau dampak ke saldo</div>'
+      '<div class="label" style="margin-bottom:8px">'+ikon("dompet")+' Pratinjau dampak ke saldo</div>'
     +'<div class="baris"><span>Saldo sekarang</span><b>'+rp(saldoSampaiBulanAktif())+'</b></div>'
     +'<div class="baris"><span>Pemasukan ini</span><b>'+(n?"+"+rp(n):"—")+'</b></div>'
     +'<div class="baris"><span>Saldo sesudahnya</span><b>'+rp(saldoSampaiBulanAktif()+n)+'</b></div>'
@@ -971,11 +1252,11 @@ document.getElementById("tombolSimpanMasuk").addEventListener("click", function(
 /* ================= 4. riwayat ================= */
 var filterAktif="semua";
 function gambarRiwayat(){
-  document.getElementById("judulRiwayat").textContent="Riwayat transaksi — "+labelBulan(state.bulanAktif);
+  document.getElementById("judulRiwayat").innerHTML=ikon("riwayat")+" Riwayat transaksi — "+esc(labelBulan(state.bulanAktif));
   var pilihan=[{id:"semua",nama:"Semua"}].concat(KELOMPOK)
-    .concat([{id:"luar",nama:"Di luar kelompok"},{id:"pemasukan",nama:"Pemasukan"}]);
+    .concat([{id:"reimburse",nama:"Reimburse"},{id:"luar",nama:"Di luar kelompok"},{id:"pemasukan",nama:"Pemasukan"}]);
   document.getElementById("filterRiwayat").innerHTML=pilihan.map(function(p){
-    return '<button class="chip'+(p.id===filterAktif?" pilih":"")+'" data-filter="'+p.id+'">'+esc(p.nama)+'</button>';
+    return '<button class="chip'+(p.id===filterAktif?" pilih":"")+'" data-filter="'+p.id+'">'+ikon(p.id)+esc(p.nama)+'</button>';
   }).join("");
   document.querySelectorAll("#filterRiwayat .chip").forEach(function(ch){
     ch.addEventListener("click", function(){ filterAktif=ch.dataset.filter; gambarRiwayat(); });
@@ -983,7 +1264,9 @@ function gambarRiwayat(){
   var kata=(document.getElementById("cariRiwayat").value||"").trim().toLowerCase();
   var daftar=trxBulan().filter(function(x){
     var cocokFilter = filterAktif==="semua"
-      || (filterAktif==="pemasukan" ? x.jenis==="pemasukan" : (x.jenis==="pengeluaran"&&x.kat===filterAktif));
+      || (filterAktif==="pemasukan" ? x.jenis==="pemasukan"
+        : filterAktif==="reimburse" ? ((x.jenis==="pengeluaran"&&x.kat==="reimburse")||(x.jenis==="pemasukan"&&x.sub==="Reimburse"))
+        : (x.jenis==="pengeluaran"&&x.kat===filterAktif));
     var cocokCari = !kata || x.nama.toLowerCase().indexOf(kata)>=0;
     return cocokFilter&&cocokCari;
   });
@@ -991,9 +1274,9 @@ function gambarRiwayat(){
   daftar.forEach(function(x){ if(x.jenis==="pemasukan") masuk+=x.nominal; else keluar+=x.nominal; });
   document.getElementById("ringkasanRiwayat").innerHTML=
       '<div class="baris"><span class="label">Yang tampil</span><b>'+daftar.length+' transaksi</b></div>'
-    +'<div class="baris"><span class="kecil">Pemasukan tampil</span><b style="color:var(--hijau2)">+'+rp(masuk)+'</b></div>'
-    +'<div class="baris"><span class="kecil">Pengeluaran tampil</span><b>'+rp(keluar)+'</b></div>'
-    +'<div class="baris"><span class="kecil">Selisih tampil</span><b class="sedang">'+rp(masuk-keluar)+'</b></div>';
+    +'<div class="baris"><span class="kecil">'+ikon("pemasukan")+' Pemasukan tampil</span><b style="color:var(--hijau2)">+'+rp(masuk)+'</b></div>'
+    +'<div class="baris"><span class="kecil">'+ikon("pengeluaran")+' Pengeluaran tampil</span><b>'+rp(keluar)+'</b></div>'
+    +'<div class="baris"><span class="kecil">'+ikon("dompet")+' Selisih tampil</span><b class="sedang">'+rp(masuk-keluar)+'</b></div>';
   var wadah=document.getElementById("daftarRiwayat");
   wadah.innerHTML=daftar.length?daftar.slice().reverse().map(htmlTrx).join("")
     :'<div class="kosong">Tidak ada transaksi yang cocok.<br>Coba ganti filter atau kata pencariannya.</div>';
@@ -1014,7 +1297,7 @@ function gambarAtur(){
   document.getElementById("inGajiAtur").value=gajiDraft||"";
   document.getElementById("inMinimalAtur").value=minimalDraft||"";
   document.getElementById("daftarAtur").innerHTML=KELOMPOK.map(function(k,i){
-    return '<div class="atur"><div class="atas"><b>'+esc(k.nama)+'</b>'
+    return '<div class="atur"><div class="atas"><b>'+ikon(k.id)+esc(k.nama)+'</b>'
       +'<span class="angka"><input type="number" min="0" max="100" value="'+persenDraft[i]+'" data-idx="'+i+'" class="inPersen" id="persenAngka-'+i+'" aria-label="Persentase '+esc(k.nama)+'">%</span></div>'
       +'<input type="range" min="0" max="60" step="1" value="'+Math.min(persenDraft[i],60)+'" data-idx="'+i+'" class="sliderPersen" id="sliderPersen-'+i+'" aria-label="Slider '+esc(k.nama)+'">'
       +'<div class="kecil" id="jatahAtur-'+i+'"></div></div>';
@@ -1084,7 +1367,7 @@ document.getElementById("tombolResetPersen").addEventListener("click", function(
 /* ================= 6. rekap ================= */
 function gambarRekap(){
   var tt=totalTerpakaiKelompok();
-  document.getElementById("judulRekap").textContent="Rekap "+labelBulan(state.bulanAktif);
+  document.getElementById("judulRekap").innerHTML=ikon("rekap")+" Rekap "+esc(labelBulan(state.bulanAktif));
   document.getElementById("rekapGaji").textContent=rp(gaji());
   document.getElementById("rekapTerpakai").textContent=rp(tt);
   document.getElementById("rekapSisa").textContent=rp(jatahTotal()-tt);
@@ -1092,7 +1375,7 @@ function gambarRekap(){
   var maks=0; KELOMPOK.forEach(function(k){ maks=Math.max(maks,jatahKat(k.id),terpakaiKat(k.id)); });
   document.getElementById("grafikRekap").innerHTML=KELOMPOK.map(function(k){
     var j=jatahKat(k.id),t=terpakaiKat(k.id),st=statusDari(t,j);
-    return '<div class="grafik-baris"><div class="nm">'+esc(k.nama)+' <span class="persen">'+persenKat(k.id)+'%</span> <span class="status '+st.kelas+'">'+st.teks+'</span>'
+    return '<div class="grafik-baris"><div class="nm">'+ikon(k.id)+esc(k.nama)+' <span class="persen">'+persenKat(k.id)+'%</span> <span class="status '+st.kelas+'">'+st.teks+'</span>'
       +(terbawaKat(k.id)!==0?' <span class="persen">terbawa '+rp(terbawaKat(k.id))+'</span>':"")+'</div>'
       +'<div class="track"><div class="jalur"><i style="width:'+(maks?j/maks*100:0)+'%;background:#bbd8c2"></i></div><div class="nilai">jatah '+rp(j)+'</div></div>'
       +'<div class="track"><div class="jalur"><i style="width:'+(maks?t/maks*100:0)+'%;background:'+(t>j?"#ef4444":"#166534")+'"></i></div><div class="nilai">terpakai '+rp(t)+'</div></div></div>';
@@ -1107,7 +1390,8 @@ function gambarRekap(){
     +"sisa jatahnya <b>"+rp(jatahTotal()-tt)+"</b>. Kelompok paling besar terpakainya <b>"+esc(terbesar.nama)+"</b> sebesar <b>"+rp(terpakaiKat(terbesar.id))+"</b> "
     +"dari jatah "+rp(jatahKat(terbesar.id))+". Tabungan masih utuh <b>"+rp(jatahKat("tabungan")-terpakaiKat("tabungan"))+"</b>. "
     +"Pemasukan tercatat bulan ini <b>"+rp(masuk)+"</b>"
-    +(luar>0?", pengeluaran di luar kelompok <b>"+rp(luar)+"</b> (tidak mengurangi jatah)":"")
+    +(luar>0?", reimburse & pengeluaran di luar kelompok <b>"+rp(luar)+"</b> (tidak mengurangi jatah)":"")
+    +(totalMenungguCair()>0?". Reimburse yang masih <b>Menunggu cair</b> total <b>"+rp(totalMenungguCair())+"</b> ("+reimburseMenunggu().length+" transaksi, semua bulan)":"")
     +". Saldo sekarang <b>"+rp(saldoSampaiBulanAktif())+"</b>, yang bisa dipakai <b>"+rp(bisaDipakai())+"</b> sesudah saldo minimal "+rp(dataBulan().minimal||0)+".";
 }
 
@@ -1123,13 +1407,19 @@ function bukaEdit(id){
   document.getElementById("editNominal").value=x.nominal;
   document.getElementById("labelEditKategori").textContent=masuk?"Jenis pemasukan":"Kategori kelompok";
   var pilihan=masuk?JENIS_MASUK.map(function(j){return {id:j,nama:j};})
-                   :KELOMPOK.concat([{id:"luar",nama:"Di luar kelompok"}]);
+                   :KELOMPOK.concat([{id:"reimburse",nama:"Reimburse"},{id:"luar",nama:"Di luar kelompok"}]);
   var nilaiSekarang=masuk?(x.sub||"Lainnya"):x.kat;
   document.getElementById("editKategori").innerHTML=pilihan.map(function(p){
     return '<option value="'+esc(p.id)+'"'+(p.id===nilaiSekarang?" selected":"")+'>'+esc(p.nama)+'</option>';
   }).join("");
+  var bisaBatalCair=(x.jenis==="pengeluaran"&&x.kat==="reimburse"&&x.reimburseStatus==="cair")
+    || (x.jenis==="pemasukan"&&!!x.reimburseDari);
+  document.getElementById("tombolBatalCair").style.display=bisaBatalCair?"":"none";
+  if(!masuk&&x.kat==="reimburse"){
+    document.getElementById("subEdit").textContent=labelTanggal(x)+" · Reimburse "+(x.reimburseStatus==="cair"?"Sudah cair":"Menunggu cair")+" · ketuk Simpan perubahan sesudah diubah.";
+  }
   var tombolHapus=document.getElementById("tombolHapusTrx");
-  tombolHapus.textContent="🗑 Hapus transaksi ini";
+  tombolHapus.innerHTML=ikon("hapus")+" Hapus transaksi ini";
   tombolHapus.classList.remove("kuat");
   document.getElementById("overlayEdit").classList.add("tampil");
 }
@@ -1144,16 +1434,51 @@ document.getElementById("tombolSimpanEdit").addEventListener("click", function()
   var nama=document.getElementById("editNama").value.trim(),n=nominalDari("editNominal");
   if(!nama){ toast("Namanya jangan kosong, bro."); return; }
   if(!n){ toast("Nominalnya jangan kosong, bro."); return; }
+  var katBaru=document.getElementById("editKategori").value;
+  if(x.jenis==="pemasukan"&&x.reimburseDari&&katBaru!=="Reimburse"){
+    /* pasangan dilepas: reimburse kembali menunggu, pemasukan jadi pemasukan biasa */
+    var keluarLama=pasanganCair(x);
+    if(keluarLama){ keluarLama.reimburseStatus="menunggu"; delete keluarLama.cairId; delete keluarLama.cairTanggal; }
+    delete x.reimburseDari;
+  }
   x.nama=nama; x.nominal=n;
   if(x.jenis==="pemasukan"){
-    x.sub=document.getElementById("editKategori").value;
+    x.sub=katBaru;
     if(x.sub==="Gaji"&&x.bulan===state.bulanAktif){ dataBulan().gaji=n; sinkronDraftAtur(); }
+    if(x.reimburseDari){
+      var keluarPasangan=pasanganCair(x);
+      if(keluarPasangan) keluarPasangan.nominal=n; /* jumlah pasangan selalu sama */
+    }
   }else{
-    x.kat=document.getElementById("editKategori").value;
+    if(x.kat==="reimburse"&&katBaru!=="reimburse"){
+      var masukPasangan=pasanganCair(x);
+      if(masukPasangan) state.transaksi=state.transaksi.filter(function(y){ return y.id!==masukPasangan.id; });
+      delete x.reimburseStatus; delete x.cairId; delete x.cairTanggal;
+    }
+    x.kat=katBaru;
+    if(x.kat==="reimburse"&&!x.reimburseStatus) x.reimburseStatus="menunggu";
+    if(x.kat==="reimburse"&&x.reimburseStatus==="cair"){
+      var pasangan=pasanganCair(x);
+      if(pasangan){ pasangan.nominal=n; pasangan.nama="Reimburse cair: "+nama; }
+    }
   }
   simpan(); tutupEdit(); gambarSemua();
   if(layarAktif==="rincian") bukaRincian(rincianAktif);
   toast("✅ Perubahan tersimpan: "+nama+" "+rp(n)+".");
+});
+document.getElementById("tombolBatalCair").addEventListener("click", function(){
+  var x=cariTrx(editId); if(!x) return;
+  var keluar=x.jenis==="pengeluaran"?x:pasanganCair(x);
+  var namaTampil=keluar?keluar.nama:x.nama, nominalTampil=keluar?keluar.nominal:x.nominal;
+  tutupEdit();
+  mintaKonfirmasi("Batalkan cair reimburse ini?",
+    "Pemasukan pasangan “Reimburse cair: "+namaTampil+"” "+rp(nominalTampil)+" akan dihapus, saldo berkurang "+rp(nominalTampil)+", dan reimburse-nya kembali Menunggu cair di daftar Tambah → Pemasukan.",
+    function(){
+      if(batalkanCair(x.id)){
+        if(layarAktif==="rincian") bukaRincian(rincianAktif);
+        toast("↩ Cair dibatalkan: "+namaTampil+" kembali Menunggu cair. Pemasukan pasangannya sudah dihapus.");
+      }
+    });
 });
 document.getElementById("tombolHapusTrx").addEventListener("click", function(){
   var x=cariTrx(editId); if(!x){ tutupEdit(); return; }
@@ -1162,6 +1487,14 @@ document.getElementById("tombolHapusTrx").addEventListener("click", function(){
     this.textContent="Yakin hapus “"+x.nama+"” "+rp(x.nominal)+"? Ketuk sekali lagi";
     this.classList.add("kuat");
     return;
+  }
+  if(x.jenis==="pengeluaran"&&x.kat==="reimburse"){
+    var masukHapus=pasanganCair(x);
+    if(masukHapus) state.transaksi=state.transaksi.filter(function(y){ return y.id!==masukHapus.id; });
+  }
+  if(x.jenis==="pemasukan"&&x.reimburseDari){
+    var keluarHapus=pasanganCair(x);
+    if(keluarHapus){ keluarHapus.reimburseStatus="menunggu"; delete keluarHapus.cairId; delete keluarHapus.cairTanggal; }
   }
   state.transaksi=state.transaksi.filter(function(y){ return y.id!==editId; });
   simpan(); tutupEdit(); gambarSemua();
@@ -1272,8 +1605,13 @@ document.getElementById("fileImporJson").addEventListener("change", function(){
         state.transaksi.push({id:id,bulan:x.bulan,
           jenis:x.jenis==="pemasukan"?"pemasukan":"pengeluaran",
           nama:String(x.nama),nominal:Math.round(+x.nominal),
-          kat:x.jenis==="pemasukan"?"pemasukan":(katDari(x.kat)||x.kat==="luar"?x.kat:"pokok"),
-          sub:x.sub?String(x.sub):""});
+          kat:x.jenis==="pemasukan"?"pemasukan":(katDari(x.kat)||x.kat==="luar"||x.kat==="reimburse"?x.kat:"pokok"),
+          sub:x.sub?String(x.sub):"",
+          tanggal:/^\d{4}-\d{2}-\d{2}$/.test(x.tanggal||"")?x.tanggal:undefined,
+          reimburseStatus:x.reimburseStatus==="cair"?"cair":(x.reimburseStatus==="menunggu"?"menunggu":undefined),
+          cairId:x.cairId?String(x.cairId):undefined,
+          cairTanggal:/^\d{4}-\d{2}-\d{2}$/.test(x.cairTanggal||"")?x.cairTanggal:undefined,
+          reimburseDari:x.reimburseDari?String(x.reimburseDari):undefined});
         idAda[id]=true; ditambah++;
       });
       if(data.modeTerbawa) state.modeTerbawa=data.modeTerbawa;
@@ -1295,7 +1633,7 @@ document.getElementById("fileImporJson").addEventListener("change", function(){
 function gambarSemua(){
   if(!state.sudahMulai) return;
   gambarBulanBar(); gambarBeranda(); gambarRiwayat(); gambarAtur(); gambarRekap();
-  gambarPratinjau(); gambarPratinjauMasuk();
+  gambarPratinjau(); gambarPratinjauMasuk(); gambarMenungguCair();
   var pilih=document.getElementById("pilihTerbawa");
   if(pilih) pilih.value=state.modeTerbawa||"tabungan";
 }
